@@ -1,0 +1,18 @@
+2025-12-30 16:11:09,667 - __main__ - INFO - ================================================================================
+2025-12-30 16:11:09,667 - __main__ - INFO - Business Model Canvas Generation Pipeline
+2025-12-30 16:11:09,667 - __main__ - INFO - ================================================================================
+2025-12-30 16:11:09,668 - __main__ - INFO - Log file: D:\Puli\work\workspaces\cofounderos\logs\pipeline_20251230_161109.log
+2025-12-30 16:11:09,668 - __main__ - INFO - Idea: agentic ai workflow for assisted living...
+2025-12-30 16:11:09,668 - src.pipeline.graph_builder - INFO - Initializing agents...
+2025-12-30 16:11:11,406 - src.pipeline.graph_builder - INFO - Initialized 9 agents
+2025-12-30 16:11:11,409 - __main__ - ERROR - Pipeline failed: name 'settings' is not defined
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\main.py", line 106, in main
+    executor = PipelineExecutor()
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\executor.py", line 20, in __init__
+    self.builder = PipelineGraphBuilder()
+                   ~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\graph_builder.py", line 31, in __init__
+    llm=model_loader.get_model("claude", settings.CLAUDE_MODEL)
+                                         ^^^^^^^^
+NameError: name 'settings' is not defined

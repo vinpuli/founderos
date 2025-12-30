@@ -1,0 +1,1095 @@
+2025-12-30 16:17:32,225 - __main__ - INFO - ================================================================================
+2025-12-30 16:17:32,225 - __main__ - INFO - Business Model Canvas Generation Pipeline
+2025-12-30 16:17:32,226 - __main__ - INFO - ================================================================================
+2025-12-30 16:17:32,226 - __main__ - INFO - Log file: D:\Puli\work\workspaces\cofounderos\logs\pipeline_20251230_161732.log
+2025-12-30 16:17:32,226 - __main__ - INFO - Idea: agentic ai workflow for assisted living...
+2025-12-30 16:17:32,227 - src.pipeline.graph_builder - INFO - Initializing agents...
+2025-12-30 16:17:33,092 - src.utils.model_loader - INFO - SUCCESS: groq model (llama3-8b-8192) initialized
+2025-12-30 16:17:33,884 - src.utils.model_loader - INFO - SUCCESS: groq model (mixtral-8x7b-32768) initialized
+2025-12-30 16:17:33,885 - src.pipeline.graph_builder - INFO - Initialized 9 agents
+2025-12-30 16:17:33,885 - src.utils.model_loader - ERROR - Failed to initialize claude model (claude-sonnet-4-20250514): ANTHROPIC_API_KEY not set
+2025-12-30 16:17:33,912 - src.pipeline.graph_builder - INFO - Pipeline graph built successfully
+2025-12-30 16:17:33,912 - src.pipeline.executor - INFO - ================================================================================
+2025-12-30 16:17:33,913 - src.pipeline.executor - INFO - Starting BMC Generation Pipeline
+2025-12-30 16:17:33,913 - src.pipeline.executor - INFO - ================================================================================
+2025-12-30 16:17:33,914 - src.pipeline.executor - INFO - Processing idea: agentic ai workflow for assisted living...
+2025-12-30 16:17:33,924 - src.pipeline.graph_builder - INFO - Executing idea_analyzer...
+2025-12-30 16:17:33,926 - agent.idea_analyzer - INFO - Starting execution of idea_analyzer
+2025-12-30 16:17:33,946 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-63a91df1-553c-415d-9933-1169905a5274', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert at analyzing business ideas and extracting structured information.\n\nGiven the following business idea, extract and structure the key information:\n\nIDEA:\nagentic ai workflow for assisted living\n\nProvide a structured analysis with:\n1. Core Problem: What problem does this solve? \n2. Solution: What is the proposed solution?\n3. Target Audience: Who are the potential customers?\n4. Key Features: What are the main features/capabilities?\n5. Idea Type: (e.g., mobile app, web platform, physical product, service)\n6. Domain: What industry/domain does this belong to?\n7. Assumptions: What assumptions is this idea based on?\n\nRespond with clear, structured JSON format.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:34,076 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:34,077 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:17:34,099 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F31618B0E0>
+2025-12-30 16:17:34,099 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001F316184EB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:17:34,123 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316191590>
+2025-12-30 16:17:34,124 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:34,124 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:34,125 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:34,125 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:34,125 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:34,180 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:35 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f5befa262e8b-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdxmvceym883wa2213s6ws'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=ff5sEVKRw8YB4v10Ygw5tOKTaAQEdJUBAZC5PqbZmmk-1767091655-1.0.1.1-5goHuvy.tnUP77TQDceLHwyCg3WZIJEPnmz3tkyr7tQ2lTEXaHMUt_jG4kAb9rrFH5gKg3bp2v3jomJcaHUZlSx7j.HVw4C_9Wis8o2vZlo; path=/; expires=Tue, 30-Dec-25 11:17:35 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:34,182 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:34,183 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:34,184 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:34,184 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:34,184 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:34,185 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:35 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f5befa262e8b-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdxmvceym883wa2213s6ws', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=ff5sEVKRw8YB4v10Ygw5tOKTaAQEdJUBAZC5PqbZmmk-1767091655-1.0.1.1-5goHuvy.tnUP77TQDceLHwyCg3WZIJEPnmz3tkyr7tQ2lTEXaHMUt_jG4kAb9rrFH5gKg3bp2v3jomJcaHUZlSx7j.HVw4C_9Wis8o2vZlo; path=/; expires=Tue, 30-Dec-25 11:17:35 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:34,185 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:34,306 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:34,306 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:34,309 - agent.idea_analyzer - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:36,313 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-676102e6-9e45-4d80-8aae-6b892155b2c4', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert at analyzing business ideas and extracting structured information.\n\nGiven the following business idea, extract and structure the key information:\n\nIDEA:\nagentic ai workflow for assisted living\n\nProvide a structured analysis with:\n1. Core Problem: What problem does this solve? \n2. Solution: What is the proposed solution?\n3. Target Audience: Who are the potential customers?\n4. Key Features: What are the main features/capabilities?\n5. Idea Type: (e.g., mobile app, web platform, physical product, service)\n6. Domain: What industry/domain does this belong to?\n7. Assumptions: What assumptions is this idea based on?\n\nRespond with clear, structured JSON format.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:36,315 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:36,316 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:36,317 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:36,317 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:36,318 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:36,318 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:36,358 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:37 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f5cca9392e8b-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdxpzheyrt11zq2sze452m'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:36,359 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:36,360 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:36,360 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:36,360 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:36,360 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:36,361 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:37 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f5cca9392e8b-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdxpzheyrt11zq2sze452m', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:36,361 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:36,362 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:36,363 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:36,363 - agent.idea_analyzer - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:40,367 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-d07ea83a-c155-40e4-a936-8ec612612b9f', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert at analyzing business ideas and extracting structured information.\n\nGiven the following business idea, extract and structure the key information:\n\nIDEA:\nagentic ai workflow for assisted living\n\nProvide a structured analysis with:\n1. Core Problem: What problem does this solve? \n2. Solution: What is the proposed solution?\n3. Target Audience: Who are the potential customers?\n4. Key Features: What are the main features/capabilities?\n5. Idea Type: (e.g., mobile app, web platform, physical product, service)\n6. Domain: What industry/domain does this belong to?\n7. Assumptions: What assumptions is this idea based on?\n\nRespond with clear, structured JSON format.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:40,370 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:40,372 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:40,373 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:40,374 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:40,374 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:40,374 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:40,447 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:41 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f5e60c7f2e8b-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdxtygfv685wvedpmsqjpm'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:40,448 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:40,449 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:40,450 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:40,450 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:40,450 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:40,451 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:41 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f5e60c7f2e8b-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdxtygfv685wvedpmsqjpm', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:40,451 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:40,456 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:40,456 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:40,457 - agent.idea_analyzer - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:40,458 - agent.idea_analyzer - ERROR - Error in idea_analyzer: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:40,604 - src.pipeline.graph_builder - INFO - Completed idea_analyzer
+2025-12-30 16:17:40,606 - src.pipeline.graph_builder - INFO - Executing empathy_research...
+2025-12-30 16:17:40,607 - agent.empathy_research - INFO - Starting execution of empathy_research
+2025-12-30 16:17:40,609 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-7e4c1286-6f94-4904-b7dd-d72ae81c55d1', 'json_data': {'messages': [{'role': 'user', 'content': "You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: None\nTARGET AUDIENCE: \n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they're thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format."}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:40,609 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:40,610 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:17:40,637 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316193610>
+2025-12-30 16:17:40,638 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001F314C2FBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:17:40,649 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316113100>
+2025-12-30 16:17:40,650 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:40,650 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:40,650 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:40,650 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:40,650 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:40,702 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:42 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f5e7bd1d2e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdxv75ef1b3yydb5k4acw0'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=l_vhtKAzPFf._l8Tjy.t9wuwQuP4B2l.ghXtAeMrt88-1767091662-1.0.1.1-I7o3GO08UlGIm9n12HJpPdA56Z4ITOt20.sWILWeUZ.G_oM0YP.wEG9eSKHAiWY44dloITeiPSyuNvg6dE1zhIF3E_6vzaS3vQWo6zu5jwQ; path=/; expires=Tue, 30-Dec-25 11:17:42 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:40,704 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:40,705 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:40,706 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:40,706 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:40,706 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:40,706 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:42 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f5e7bd1d2e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdxv75ef1b3yydb5k4acw0', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=l_vhtKAzPFf._l8Tjy.t9wuwQuP4B2l.ghXtAeMrt88-1767091662-1.0.1.1-I7o3GO08UlGIm9n12HJpPdA56Z4ITOt20.sWILWeUZ.G_oM0YP.wEG9eSKHAiWY44dloITeiPSyuNvg6dE1zhIF3E_6vzaS3vQWo6zu5jwQ; path=/; expires=Tue, 30-Dec-25 11:17:42 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:40,707 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:40,708 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:40,708 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:40,709 - agent.empathy_research - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:42,712 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-7aad6e2c-e20a-4b78-a642-f2229e032de7', 'json_data': {'messages': [{'role': 'user', 'content': "You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: None\nTARGET AUDIENCE: \n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they're thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format."}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:42,714 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:42,714 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:42,715 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:42,715 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:42,716 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:42,716 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:42,759 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:44 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f5f4a9762e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdxx7hfvd90e903a055ed8'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:42,760 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:42,761 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:42,762 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:42,762 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:42,762 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:42,762 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:44 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f5f4a9762e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdxx7hfvd90e903a055ed8', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:42,762 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:42,764 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:42,764 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:42,765 - agent.empathy_research - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:46,768 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-cee99b47-9253-4699-98fd-79506afd64de', 'json_data': {'messages': [{'role': 'user', 'content': "You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: None\nTARGET AUDIENCE: \n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they're thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format."}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:46,771 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:46,772 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:46,773 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:46,773 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:46,774 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:46,774 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:46,825 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:48 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f60e0a8b2e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy16heft9x8qgmher9j2k'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:46,826 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:46,827 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:46,827 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:46,827 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:46,827 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:46,827 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:48 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f60e0a8b2e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy16heft9x8qgmher9j2k', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:46,828 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:46,829 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:46,829 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:46,830 - agent.empathy_research - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:46,831 - agent.empathy_research - ERROR - Error in empathy_research: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:46,836 - src.pipeline.graph_builder - INFO - Completed empathy_research
+2025-12-30 16:17:46,838 - src.pipeline.graph_builder - INFO - Executing market_intelligence...
+2025-12-30 16:17:46,839 - agent.market_intelligence - INFO - Starting execution of market_intelligence
+2025-12-30 16:17:46,839 - agent.market_intelligence - ERROR - Error in market_intelligence: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 81, in execute
+    prompt = self.create_prompt(state)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\market_intelligence_agent.py", line 24, in create_prompt
+    domain=", ".join(parsed_idea.get("domain", ["General"]))
+                     ^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+2025-12-30 16:17:46,843 - src.pipeline.graph_builder - INFO - Completed market_intelligence
+2025-12-30 16:17:46,844 - src.pipeline.graph_builder - INFO - Executing ideation...
+2025-12-30 16:17:46,844 - agent.ideation - INFO - Starting execution of ideation
+2025-12-30 16:17:46,848 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-d4851e96-8ac4-42f3-9887-cc42c306a81f', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a creative innovation strategist specializing in solution ideation.\n\nGiven this validated problem and market context:\n\nPROBLEM: None\nMARKET CONTEXT: None\nUSER NEEDS: \n\nGenerate multiple solution alternatives using:\n\n1. Core Solution Variations (3-5 different approaches)\n2. Feature Sets for each variation\n3. MVP Recommendations (what to build first)\n4. Value Proposition Options for different segments\n5. Business Model Patterns to consider:\n   - Subscription\n   - Freemium\n   - Marketplace\n   - Transaction-based\n   - Enterprise licensing\n   - Other creative models\n\nApply SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) to generate creative variations.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:46,849 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:46,849 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:46,850 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:46,850 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:46,850 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:46,850 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:46,894 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:48 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f60e7afe2e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy18seftvg39fdeqmczqp'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:46,894 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:46,895 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:46,895 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:46,896 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:46,896 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:46,896 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:48 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f60e7afe2e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy18seftvg39fdeqmczqp', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:46,896 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:46,898 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:46,898 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:46,898 - agent.ideation - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:48,901 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-5c7ba34f-30d0-41c0-a9bc-1389213ba282', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a creative innovation strategist specializing in solution ideation.\n\nGiven this validated problem and market context:\n\nPROBLEM: None\nMARKET CONTEXT: None\nUSER NEEDS: \n\nGenerate multiple solution alternatives using:\n\n1. Core Solution Variations (3-5 different approaches)\n2. Feature Sets for each variation\n3. MVP Recommendations (what to build first)\n4. Value Proposition Options for different segments\n5. Business Model Patterns to consider:\n   - Subscription\n   - Freemium\n   - Marketplace\n   - Transaction-based\n   - Enterprise licensing\n   - Other creative models\n\nApply SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) to generate creative variations.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:48,906 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:48,907 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:48,908 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:48,908 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:48,908 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:48,908 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:48,954 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:50 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f61b5fad2e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy396fwetx7yktrmncqs7'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:48,956 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:48,957 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:48,957 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:48,957 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:48,957 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:48,958 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:50 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f61b5fad2e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy396fwetx7yktrmncqs7', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:48,958 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:48,960 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:48,960 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:48,961 - agent.ideation - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:52,964 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-a419c44a-88d0-456d-a949-d9d87f74330c', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a creative innovation strategist specializing in solution ideation.\n\nGiven this validated problem and market context:\n\nPROBLEM: None\nMARKET CONTEXT: None\nUSER NEEDS: \n\nGenerate multiple solution alternatives using:\n\n1. Core Solution Variations (3-5 different approaches)\n2. Feature Sets for each variation\n3. MVP Recommendations (what to build first)\n4. Value Proposition Options for different segments\n5. Business Model Patterns to consider:\n   - Subscription\n   - Freemium\n   - Marketplace\n   - Transaction-based\n   - Enterprise licensing\n   - Other creative models\n\nApply SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) to generate creative variations.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:52,966 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:52,966 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:52,967 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:52,967 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:52,968 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:52,968 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:53,028 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:54 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f634bc642e9c-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy789f0grv86d5b6ca1pn'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:53,029 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:53,031 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:53,031 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:53,031 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:53,031 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:53,031 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:54 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f634bc642e9c-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy789f0grv86d5b6ca1pn', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:53,032 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:53,033 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:53,034 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:53,034 - agent.ideation - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:53,035 - agent.ideation - ERROR - Error in ideation: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:53,048 - src.pipeline.graph_builder - INFO - Completed ideation
+2025-12-30 16:17:53,050 - src.pipeline.graph_builder - INFO - Executing simulation...
+2025-12-30 16:17:53,051 - agent.simulation - INFO - Starting execution of simulation
+2025-12-30 16:17:53,054 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-ae97a1db-81c4-40bf-a1d1-45a5a7d7ad75', 'json_data': {'messages': [{'role': 'user', 'content': 'Based on this business model and market analysis:\n\nBUSINESS MODEL: None\nMARKET DATA: None\nTARGET SEGMENTS: []\n\nGenerate realistic parameters for market simulation:\n\n1. Customer Segments (for each segment):\n   - Segment size\n   - Adoption rate distribution\n   - Price sensitivity\n   - Willingness to pay (mean and std dev)\n\n2. Demand Parameters:\n   - Innovation adoption type (innovators %, early adopters %, etc.)\n   - Diffusion rate (p and q parameters for Bass model)\n   - Seasonal factors\n   - Market saturation point\n\n3. Competitive Dynamics:\n   - Competitive pressure factor\n   - Market entry barriers\n   - Switching costs\n\nOutput as structured JSON for simulation input.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:53,055 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:53,055 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:17:53,061 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:17:53,061 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:17:53,204 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316113E10>
+2025-12-30 16:17:53,204 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001F316184EB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:17:53,217 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F31615BD10>
+2025-12-30 16:17:53,217 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:53,218 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:53,218 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:53,218 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:53,218 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:53,288 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:54 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6367e8e2e87-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy7ggegyrbcd9hkcmhbn0'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:53,289 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:53,289 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:53,289 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:53,289 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:53,289 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:53,289 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:54 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f6367e8e2e87-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy7ggegyrbcd9hkcmhbn0', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:53,290 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:53,291 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:53,291 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:53,291 - agent.simulation - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:55,294 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-2905b324-d48c-4758-945a-26b154ad9847', 'json_data': {'messages': [{'role': 'user', 'content': 'Based on this business model and market analysis:\n\nBUSINESS MODEL: None\nMARKET DATA: None\nTARGET SEGMENTS: []\n\nGenerate realistic parameters for market simulation:\n\n1. Customer Segments (for each segment):\n   - Segment size\n   - Adoption rate distribution\n   - Price sensitivity\n   - Willingness to pay (mean and std dev)\n\n2. Demand Parameters:\n   - Innovation adoption type (innovators %, early adopters %, etc.)\n   - Diffusion rate (p and q parameters for Bass model)\n   - Seasonal factors\n   - Market saturation point\n\n3. Competitive Dynamics:\n   - Competitive pressure factor\n   - Market entry barriers\n   - Switching costs\n\nOutput as structured JSON for simulation input.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:55,296 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:55,297 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:55,298 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:55,298 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:55,298 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:55,298 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:55,341 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:47:56 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6434b912e87-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdy9gtf0ttjkwqtfe4btq5'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:55,342 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:55,343 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:55,343 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:55,343 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:55,344 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:55,344 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:47:56 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f6434b912e87-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdy9gtf0ttjkwqtfe4btq5', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:55,344 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:55,346 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:55,346 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:55,346 - agent.simulation - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:59,349 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-8987b20e-29ed-44a2-8f1d-7926fdcf47f3', 'json_data': {'messages': [{'role': 'user', 'content': 'Based on this business model and market analysis:\n\nBUSINESS MODEL: None\nMARKET DATA: None\nTARGET SEGMENTS: []\n\nGenerate realistic parameters for market simulation:\n\n1. Customer Segments (for each segment):\n   - Segment size\n   - Adoption rate distribution\n   - Price sensitivity\n   - Willingness to pay (mean and std dev)\n\n2. Demand Parameters:\n   - Innovation adoption type (innovators %, early adopters %, etc.)\n   - Diffusion rate (p and q parameters for Bass model)\n   - Seasonal factors\n   - Market saturation point\n\n3. Competitive Dynamics:\n   - Competitive pressure factor\n   - Market entry barriers\n   - Switching costs\n\nOutput as structured JSON for simulation input.'}], 'model': 'llama3-8b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:59,351 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:59,351 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:59,354 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:59,355 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:59,355 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:59,356 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:59,392 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:00 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'275'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f65cac172e87-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdydfdfyjtehd40vtjgz4v'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:59,393 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:59,394 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:59,395 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:59,395 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:59,395 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:59,395 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:00 GMT', 'content-type': 'application/json', 'content-length': '275', 'connection': 'keep-alive', 'cf-ray': '9b60f65cac172e87-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdydfdfyjtehd40vtjgz4v', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:59,396 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:59,398 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:59,398 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:59,398 - agent.simulation - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:59,400 - agent.simulation - ERROR - Error in simulation: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-8b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:17:59,412 - src.pipeline.graph_builder - INFO - Completed simulation
+2025-12-30 16:17:59,414 - src.pipeline.graph_builder - INFO - Executing financial...
+2025-12-30 16:17:59,415 - agent.financial - INFO - Starting execution of financial
+2025-12-30 16:17:59,415 - agent.financial - ERROR - Error in financial: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 88, in execute
+    response = self._deterministic_process(state)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\financial_agent.py", line 22, in _deterministic_process
+    financial_model = self._build_financial_model(state)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\financial_agent.py", line 82, in _build_financial_model
+    monthly_users = demand_forecast.get("monthly_users", [])
+                    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+2025-12-30 16:17:59,418 - src.pipeline.graph_builder - INFO - Completed financial
+2025-12-30 16:17:59,421 - src.pipeline.graph_builder - INFO - Executing strategy...
+2025-12-30 16:17:59,425 - agent.strategy - INFO - Starting execution of strategy
+2025-12-30 16:17:59,428 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-aced3c48-0c03-4875-a05a-13c3ac3a8b03', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a strategic business planning consultant.\n\nDevelop comprehensive go-to-market and operational strategies:\n\nBUSINESS MODEL: None\nMARKET ANALYSIS: None\nRESOURCES AVAILABLE: None\n\nCreate strategies for:\n\n1. Go-to-Market Strategy\n   - Target segment prioritization\n   - Market entry approach\n   - Positioning and messaging\n   - Launch timeline\n\n2. Channel Strategy\n   - Channel selection for each customer journey stage\n   - Channel partner identification\n   - Omnichannel integration\n\n3. Partnership Strategy\n   - Strategic partners needed\n   - Supplier relationships\n   - Technology partners\n   - Distribution partners\n\n4. Resource Planning\n   - Critical resources needed\n   - Build vs buy decisions\n   - Team composition\n   - Technology stack\n\n5. Risk Management\n   - Key risks identified\n   - Mitigation strategies\n   - Contingency plans\n\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:17:59,429 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:17:59,430 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:17:59,431 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:17:59,431 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:17:59,441 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316157020>
+2025-12-30 16:17:59,441 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001F314C2FBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:17:59,467 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F316156E00>
+2025-12-30 16:17:59,467 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:59,468 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:17:59,468 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:17:59,468 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:17:59,468 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:17:59,530 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:00 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f65d5aa72e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdydkjf1gac9zqbmgeyhne'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:17:59,530 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:17:59,531 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:17:59,531 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:17:59,531 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:17:59,531 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:17:59,532 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:00 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f65d5aa72e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdydkjf1gac9zqbmgeyhne', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:17:59,532 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:17:59,534 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:17:59,534 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:17:59,534 - agent.strategy - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:01,544 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-9b36ca94-3944-4ce5-b7f5-081c7dd63815', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a strategic business planning consultant.\n\nDevelop comprehensive go-to-market and operational strategies:\n\nBUSINESS MODEL: None\nMARKET ANALYSIS: None\nRESOURCES AVAILABLE: None\n\nCreate strategies for:\n\n1. Go-to-Market Strategy\n   - Target segment prioritization\n   - Market entry approach\n   - Positioning and messaging\n   - Launch timeline\n\n2. Channel Strategy\n   - Channel selection for each customer journey stage\n   - Channel partner identification\n   - Omnichannel integration\n\n3. Partnership Strategy\n   - Strategic partners needed\n   - Supplier relationships\n   - Technology partners\n   - Distribution partners\n\n4. Resource Planning\n   - Critical resources needed\n   - Build vs buy decisions\n   - Team composition\n   - Technology stack\n\n5. Risk Management\n   - Key risks identified\n   - Mitigation strategies\n   - Contingency plans\n\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:01,546 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:01,546 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:01,547 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:01,547 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:01,547 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:01,547 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:01,589 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:02 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f66a5f342e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdyfm2ehzas72gnx9rdafj'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:01,590 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:01,591 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:01,591 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:01,591 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:01,591 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:01,592 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:02 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f66a5f342e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdyfm2ehzas72gnx9rdafj', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:01,592 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:01,594 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:01,594 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:01,594 - agent.strategy - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:05,597 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-22c66af1-450f-422e-9d63-796fea529e71', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a strategic business planning consultant.\n\nDevelop comprehensive go-to-market and operational strategies:\n\nBUSINESS MODEL: None\nMARKET ANALYSIS: None\nRESOURCES AVAILABLE: None\n\nCreate strategies for:\n\n1. Go-to-Market Strategy\n   - Target segment prioritization\n   - Market entry approach\n   - Positioning and messaging\n   - Launch timeline\n\n2. Channel Strategy\n   - Channel selection for each customer journey stage\n   - Channel partner identification\n   - Omnichannel integration\n\n3. Partnership Strategy\n   - Strategic partners needed\n   - Supplier relationships\n   - Technology partners\n   - Distribution partners\n\n4. Resource Planning\n   - Critical resources needed\n   - Build vs buy decisions\n   - Team composition\n   - Technology stack\n\n5. Risk Management\n   - Key risks identified\n   - Mitigation strategies\n   - Contingency plans\n\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:05,599 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:05,599 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:05,600 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:05,600 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:05,600 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:05,600 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:05,657 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:07 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f683bc4f2e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdykk2f2cvqmscgktgrsam'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:05,658 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:05,659 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:05,659 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:05,659 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:05,660 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:05,660 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:07 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f683bc4f2e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdykk2f2cvqmscgktgrsam', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:05,660 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:05,662 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:05,662 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:05,663 - agent.strategy - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:05,663 - agent.strategy - ERROR - Error in strategy: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:05,675 - src.pipeline.graph_builder - INFO - Completed strategy
+2025-12-30 16:18:05,677 - src.pipeline.graph_builder - INFO - Executing bmc...
+2025-12-30 16:18:05,677 - agent.bmc - INFO - Starting execution of bmc
+2025-12-30 16:18:05,679 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-1bee28a8-9316-47a5-bb88-d16ff9954940', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert in Business Model Canvas creation and business model design.\n\nSynthesize all the research and analysis into a complete Business Model Canvas:\n\nINPUTS:\n- Idea Analysis: None\n- Personas: []\n- Market Analysis: None\n- Solutions: []\n- Financial Model: None\n- Strategy: None\n\nGenerate a complete Business Model Canvas with detailed, specific information for each component:\n\n1. Customer Segments (specific, prioritized segments)\n2. Value Propositions (for each segment)\n3. Channels (across customer journey phases)\n4. Customer Relationships (acquisition, retention strategies)\n5. Revenue Streams (pricing models, monetization)\n6. Key Resources (physical, intellectual, human, financial)\n7. Key Activities (critical operations)\n8. Key Partnerships (strategic partners)\n9. Cost Structure (fixed and variable costs)\n\nEnsure internal consistency and strategic alignment across all components.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:05,681 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:05,681 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:05,682 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:05,682 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:05,682 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:05,682 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:05,729 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:07 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6843cc32e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdykndejca3799pbaw552p'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:05,730 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:05,731 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:05,731 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:05,731 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:05,731 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:05,731 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:07 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f6843cc32e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdykndejca3799pbaw552p', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:05,731 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:05,733 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:05,733 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:05,733 - agent.bmc - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:07,739 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-61163329-afe0-4c33-a4cf-e251668ff892', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert in Business Model Canvas creation and business model design.\n\nSynthesize all the research and analysis into a complete Business Model Canvas:\n\nINPUTS:\n- Idea Analysis: None\n- Personas: []\n- Market Analysis: None\n- Solutions: []\n- Financial Model: None\n- Strategy: None\n\nGenerate a complete Business Model Canvas with detailed, specific information for each component:\n\n1. Customer Segments (specific, prioritized segments)\n2. Value Propositions (for each segment)\n3. Channels (across customer journey phases)\n4. Customer Relationships (acquisition, retention strategies)\n5. Revenue Streams (pricing models, monetization)\n6. Key Resources (physical, intellectual, human, financial)\n7. Key Activities (critical operations)\n8. Key Partnerships (strategic partners)\n9. Cost Structure (fixed and variable costs)\n\nEnsure internal consistency and strategic alignment across all components.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:07,741 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:07,742 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:07,743 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:07,743 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:07,744 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:07,744 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:07,790 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:09 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6911ab32e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdynntejh8j1w7yqg3wycm'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:07,791 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:07,792 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:07,793 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:07,793 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:07,793 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:07,793 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:09 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f6911ab32e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdynntejh8j1w7yqg3wycm', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:07,794 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:07,795 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:07,795 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:07,796 - agent.bmc - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:11,800 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-5025b188-b1fa-4267-b65a-eeb0e206518f', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert in Business Model Canvas creation and business model design.\n\nSynthesize all the research and analysis into a complete Business Model Canvas:\n\nINPUTS:\n- Idea Analysis: None\n- Personas: []\n- Market Analysis: None\n- Solutions: []\n- Financial Model: None\n- Strategy: None\n\nGenerate a complete Business Model Canvas with detailed, specific information for each component:\n\n1. Customer Segments (specific, prioritized segments)\n2. Value Propositions (for each segment)\n3. Channels (across customer journey phases)\n4. Customer Relationships (acquisition, retention strategies)\n5. Revenue Streams (pricing models, monetization)\n6. Key Resources (physical, intellectual, human, financial)\n7. Key Activities (critical operations)\n8. Key Partnerships (strategic partners)\n9. Cost Structure (fixed and variable costs)\n\nEnsure internal consistency and strategic alignment across all components.\nRespond in JSON format.'}], 'model': 'llama3-70b-8192', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:11,802 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:11,806 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:11,807 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:11,807 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:11,807 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:11,807 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:11,855 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:13 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'276'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6aa8e1e2e91-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdysmvejsapb368eg3y21h'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:11,856 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:11,857 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:11,858 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:11,858 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:11,858 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:11,858 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:13 GMT', 'content-type': 'application/json', 'content-length': '276', 'connection': 'keep-alive', 'cf-ray': '9b60f6aa8e1e2e91-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdysmvejsapb368eg3y21h', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:11,859 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:11,860 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:11,860 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:11,861 - agent.bmc - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:11,862 - agent.bmc - ERROR - Error in bmc: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `llama3-70b-8192` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:11,867 - src.pipeline.graph_builder - INFO - Completed bmc
+2025-12-30 16:18:11,871 - src.pipeline.graph_builder - INFO - Executing validation...
+2025-12-30 16:18:11,873 - agent.validation - INFO - Starting execution of validation
+2025-12-30 16:18:11,876 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-a628584c-f4a0-4a1d-b523-e887491b389c', 'json_data': {'messages': [{'role': 'user', 'content': "You are a business model validation expert and quality assurance specialist.\n\nReview this Business Model Canvas for completeness, consistency, and quality:\n\nBUSINESS MODEL CANVAS:\nNone\n\nSUPPORTING DATA:\n{'market': None, 'financial': None, 'personas': 0}\n\nPerform comprehensive validation:\n\n1. Completeness Check\n   - Are all 9 components filled with sufficient detail?\n   - Are there missing critical elements?\n\n2. Consistency Check\n   - Do value propositions align with customer segments?\n   - Do revenue streams match the value delivery?\n   - Are costs aligned with activities and resources?\n   - Do channels match customer preferences?\n\n3. Quality Assessment\n   - Is the BMC specific enough (not generic)?\n   - Are assumptions realistic?\n   - Is differentiation clear?\n   - Are metrics and numbers credible?\n\n4. Risk Assessment\n   - What are the critical assumptions that need validation?\n   - What are the biggest risks?\n   - What could make this fail?\n\nProvide:\n- Overall quality score (0-100)\n- Completeness score (0-100)\n- Consistency score (0-100)\n- List of gaps and issues\n- Prioritized recommendations for improvement\n\nRespond in JSON format."}], 'model': 'mixtral-8x7b-32768', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:11,877 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:11,877 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:18:11,883 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F3162BC150>
+2025-12-30 16:18:11,884 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001F316185630> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:18:11,896 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001F3162BC250>
+2025-12-30 16:18:11,896 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:11,896 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:11,897 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:11,897 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:11,897 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:11,957 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:13 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'279'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6ab0a362e8a-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdysqxf2x983cxmvb6b63p'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=TAPHYt5.cvYX6sRH8xY9IhCSMaI9UezhY3X98404J2I-1767091693-1.0.1.1-JexVq7oUTqo4Xea1rJrTEkJ_MpXpf.cWoI0ksunlLaPz.HU9q1Qjn3Ur76cd9S3u7bhgJ2I_ya2FKWiE7zwcoLquH695cbYzeQly7nw9zAw; path=/; expires=Tue, 30-Dec-25 11:18:13 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:11,958 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:11,961 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:11,962 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:11,962 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:11,962 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:11,962 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:13 GMT', 'content-type': 'application/json', 'content-length': '279', 'connection': 'keep-alive', 'cf-ray': '9b60f6ab0a362e8a-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdysqxf2x983cxmvb6b63p', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=TAPHYt5.cvYX6sRH8xY9IhCSMaI9UezhY3X98404J2I-1767091693-1.0.1.1-JexVq7oUTqo4Xea1rJrTEkJ_MpXpf.cWoI0ksunlLaPz.HU9q1Qjn3Ur76cd9S3u7bhgJ2I_ya2FKWiE7zwcoLquH695cbYzeQly7nw9zAw; path=/; expires=Tue, 30-Dec-25 11:18:13 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:11,963 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:11,965 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:11,965 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:11,965 - agent.validation - WARNING - LLM invocation attempt 1 failed: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:13,972 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-de6f0759-9fad-466c-863d-fc434dba9478', 'json_data': {'messages': [{'role': 'user', 'content': "You are a business model validation expert and quality assurance specialist.\n\nReview this Business Model Canvas for completeness, consistency, and quality:\n\nBUSINESS MODEL CANVAS:\nNone\n\nSUPPORTING DATA:\n{'market': None, 'financial': None, 'personas': 0}\n\nPerform comprehensive validation:\n\n1. Completeness Check\n   - Are all 9 components filled with sufficient detail?\n   - Are there missing critical elements?\n\n2. Consistency Check\n   - Do value propositions align with customer segments?\n   - Do revenue streams match the value delivery?\n   - Are costs aligned with activities and resources?\n   - Do channels match customer preferences?\n\n3. Quality Assessment\n   - Is the BMC specific enough (not generic)?\n   - Are assumptions realistic?\n   - Is differentiation clear?\n   - Are metrics and numbers credible?\n\n4. Risk Assessment\n   - What are the critical assumptions that need validation?\n   - What are the biggest risks?\n   - What could make this fail?\n\nProvide:\n- Overall quality score (0-100)\n- Completeness score (0-100)\n- Consistency score (0-100)\n- List of gaps and issues\n- Prioritized recommendations for improvement\n\nRespond in JSON format."}], 'model': 'mixtral-8x7b-32768', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:13,974 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:13,974 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:13,975 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:13,975 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:13,975 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:13,975 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:14,014 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:15 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'279'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6b80fd32e8a-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdyvrdfzy94kkzks1vjn2k'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:14,015 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:14,016 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:14,016 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:14,016 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:14,016 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:14,016 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:15 GMT', 'content-type': 'application/json', 'content-length': '279', 'connection': 'keep-alive', 'cf-ray': '9b60f6b80fd32e8a-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdyvrdfzy94kkzks1vjn2k', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:14,017 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:14,021 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:14,022 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:14,022 - agent.validation - WARNING - LLM invocation attempt 2 failed: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:18,027 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-54ce8080-0395-488e-a0b8-370bf88dc533', 'json_data': {'messages': [{'role': 'user', 'content': "You are a business model validation expert and quality assurance specialist.\n\nReview this Business Model Canvas for completeness, consistency, and quality:\n\nBUSINESS MODEL CANVAS:\nNone\n\nSUPPORTING DATA:\n{'market': None, 'financial': None, 'personas': 0}\n\nPerform comprehensive validation:\n\n1. Completeness Check\n   - Are all 9 components filled with sufficient detail?\n   - Are there missing critical elements?\n\n2. Consistency Check\n   - Do value propositions align with customer segments?\n   - Do revenue streams match the value delivery?\n   - Are costs aligned with activities and resources?\n   - Do channels match customer preferences?\n\n3. Quality Assessment\n   - Is the BMC specific enough (not generic)?\n   - Are assumptions realistic?\n   - Is differentiation clear?\n   - Are metrics and numbers credible?\n\n4. Risk Assessment\n   - What are the critical assumptions that need validation?\n   - What are the biggest risks?\n   - What could make this fail?\n\nProvide:\n- Overall quality score (0-100)\n- Completeness score (0-100)\n- Consistency score (0-100)\n- List of gaps and issues\n- Prioritized recommendations for improvement\n\nRespond in JSON format."}], 'model': 'mixtral-8x7b-32768', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:18:18,029 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:18:18,030 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:18,031 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:18:18,031 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:18:18,032 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:18:18,032 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:18:18,085 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'Date', b'Tue, 30 Dec 2025 10:48:19 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'279'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b60f6d1687e2e8a-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-request-id', b'req_01kdqdyzqbe068azvt224xe642'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:18:18,087 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2025-12-30 16:18:18,089 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:18:18,089 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:18:18,090 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:18:18,090 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:18:18,090 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "400 Bad Request" Headers({'date': 'Tue, 30 Dec 2025 10:48:19 GMT', 'content-type': 'application/json', 'content-length': '279', 'connection': 'keep-alive', 'cf-ray': '9b60f6d1687e2e8a-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-request-id': 'req_01kdqdyzqbe068azvt224xe642', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:18:18,090 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2025-12-30 16:18:18,093 - groq._base_client - DEBUG - Not retrying
+2025-12-30 16:18:18,093 - groq._base_client - DEBUG - Re-raising status error
+2025-12-30 16:18:18,094 - agent.validation - WARNING - LLM invocation attempt 3 failed: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:18,095 - agent.validation - ERROR - Error in validation: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 85, in execute
+    response = self._invoke_llm(prompt)
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\base_agent.py", line 133, in _invoke_llm
+    response = self.llm.invoke(prompt)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 398, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1117, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 927, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1221, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 593, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+2025-12-30 16:18:18,105 - src.pipeline.graph_builder - INFO - Completed validation
+2025-12-30 16:18:18,107 - src.pipeline.executor - ERROR - Pipeline execution failed: '>=' not supported between instances of 'NoneType' and 'int'
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\executor.py", line 103, in execute
+    final_state = self.graph.invoke(initial_state)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3094, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 2679, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_retry.py", line 42, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 658, in invoke
+    input = step.invoke(input, config)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\graph\_branch.py", line 166, in _route
+    result = self.path.invoke(value, config)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 393, in invoke
+    ret = context.run(self.func, *args, **kwargs)
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\graph_builder.py", line 185, in _should_continue
+    if self.orchestrator.should_iterate(state):
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\orchestrator_agent.py", line 32, in should_iterate
+    if quality_score >= 80:
+       ^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+During task with name 'validation' and id '08e6590f-474f-7eb0-07fe-41aa374ced92'
+2025-12-30 16:18:18,367 - __main__ - ERROR - Pipeline failed: '>=' not supported between instances of 'NoneType' and 'int'
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\main.py", line 107, in main
+    final_state = executor.execute(idea_text)
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\executor.py", line 103, in execute
+    final_state = self.graph.invoke(initial_state)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3094, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 2679, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_runner.py", line 167, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_retry.py", line 42, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 658, in invoke
+    input = step.invoke(input, config)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 400, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\graph\_branch.py", line 166, in _route
+    result = self.path.invoke(value, config)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 393, in invoke
+    ret = context.run(self.func, *args, **kwargs)
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\graph_builder.py", line 185, in _should_continue
+    if self.orchestrator.should_iterate(state):
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\Puli\work\workspaces\cofounderos\src\agents\orchestrator_agent.py", line 32, in should_iterate
+    if quality_score >= 80:
+       ^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+During task with name 'validation' and id '08e6590f-474f-7eb0-07fe-41aa374ced92'

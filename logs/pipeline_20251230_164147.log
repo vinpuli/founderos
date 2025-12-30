@@ -1,0 +1,795 @@
+2025-12-30 16:41:47,486 - __main__ - INFO - ================================================================================
+2025-12-30 16:41:47,487 - __main__ - INFO - Business Model Canvas Generation Pipeline
+2025-12-30 16:41:47,488 - __main__ - INFO - ================================================================================
+2025-12-30 16:41:47,489 - __main__ - INFO - Log file: D:\Puli\work\workspaces\cofounderos\logs\pipeline_20251230_164147.log
+2025-12-30 16:41:47,489 - __main__ - INFO - Idea: agentic ai workflow for assisted living...
+2025-12-30 16:41:47,489 - src.pipeline.graph_builder - INFO - Initializing agents...
+2025-12-30 16:41:48,356 - src.utils.model_loader - INFO - SUCCESS: groq model (llama-3.1-8b-instant) initialized
+2025-12-30 16:41:49,115 - src.utils.model_loader - INFO - SUCCESS: groq model (llama-3.3-70b-versatile) initialized
+2025-12-30 16:41:49,115 - src.pipeline.graph_builder - INFO - Initialized 9 agents
+2025-12-30 16:41:49,137 - src.pipeline.graph_builder - INFO - Pipeline graph built successfully
+2025-12-30 16:41:49,138 - src.pipeline.executor - INFO - ================================================================================
+2025-12-30 16:41:49,139 - src.pipeline.executor - INFO - Starting BMC Generation Pipeline
+2025-12-30 16:41:49,139 - src.pipeline.executor - INFO - ================================================================================
+2025-12-30 16:41:49,140 - src.pipeline.executor - INFO - Processing idea: agentic ai workflow for assisted living...
+2025-12-30 16:41:49,145 - src.pipeline.graph_builder - INFO - Executing idea_analyzer...
+2025-12-30 16:41:49,145 - agent.idea_analyzer - INFO - Starting execution of idea_analyzer
+2025-12-30 16:41:49,154 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-10f025a4-0e6d-4ff1-a99b-213a627335fc', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert at analyzing business ideas and extracting structured information.\n\nGiven the following business idea, extract and structure the key information:\n\nIDEA:\nagentic ai workflow for assisted living\n\nProvide a structured analysis with:\n1. Core Problem: What problem does this solve? \n2. Solution: What is the proposed solution?\n3. Target Audience: Who are the potential customers?\n4. Key Features: What are the main features/capabilities?\n5. Idea Type: (e.g., mobile app, web platform, physical product, service)\n6. Domain: What industry/domain does this belong to?\n7. Assumptions: What assumptions is this idea based on?\n\nRespond with clear, structured JSON format using exactly these keys: "core_problem", "solution", "target_audience", "key_features", "idea_type", "domain", "assumptions".'}], 'model': 'llama-3.1-8b-instant', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:41:49,283 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:41:49,284 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:41:49,308 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B8EF90>
+2025-12-30 16:41:49,308 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B88F50> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:41:49,322 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B99810>
+2025-12-30 16:41:49,322 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:49,323 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:41:49,323 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:41:49,324 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:41:49,324 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:50,096 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:11:51 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'14400'), (b'x-ratelimit-limit-tokens', b'6000'), (b'x-ratelimit-remaining-requests', b'14399'), (b'x-ratelimit-remaining-tokens', b'5787'), (b'x-ratelimit-reset-requests', b'6s'), (b'x-ratelimit-reset-tokens', b'2.13s'), (b'x-request-id', b'req_01kdqfa20yevprwqjr5nwpss6t'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=JVk3Ctj2sEWLMoQ1fgzRK8F.rnOiKAXvrVal6iTuDD4-1767093111-1.0.1.1-DAA8ImDP_uso0yOHCkXZrAYSE42My49FGLME0h0rOVHSAlcDS8ehjIEQccM6NqbZszoXHmpdm3uSVw2ybzxXbQ5L1vbvGlS5xhcOlNIFgZg; path=/; expires=Tue, 30-Dec-25 11:41:51 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b6119461e7e2e8d-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:41:50,098 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:41:50,099 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:41:50,100 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:41:50,100 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:41:50,100 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:41:50,101 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:11:51 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '14400', 'x-ratelimit-limit-tokens': '6000', 'x-ratelimit-remaining-requests': '14399', 'x-ratelimit-remaining-tokens': '5787', 'x-ratelimit-reset-requests': '6s', 'x-ratelimit-reset-tokens': '2.13s', 'x-request-id': 'req_01kdqfa20yevprwqjr5nwpss6t', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=JVk3Ctj2sEWLMoQ1fgzRK8F.rnOiKAXvrVal6iTuDD4-1767093111-1.0.1.1-DAA8ImDP_uso0yOHCkXZrAYSE42My49FGLME0h0rOVHSAlcDS8ehjIEQccM6NqbZszoXHmpdm3uSVw2ybzxXbQ5L1vbvGlS5xhcOlNIFgZg; path=/; expires=Tue, 30-Dec-25 11:41:51 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b6119461e7e2e8d-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:41:50,129 - agent.idea_analyzer - INFO - Completed idea_analyzer in 0.98s
+2025-12-30 16:41:50,129 - src.pipeline.graph_builder - INFO - Completed idea_analyzer
+2025-12-30 16:41:50,131 - src.pipeline.graph_builder - INFO - Executing empathy_research...
+2025-12-30 16:41:50,132 - agent.empathy_research - INFO - Starting execution of empathy_research
+2025-12-30 16:41:50,134 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-8b7f5492-9c7d-4b19-ab1d-c278846b72b2', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nTARGET AUDIENCE: {\'primary\': \'Assisted living facilities and their caregivers\', \'secondary\': [\'Residents and their families\', \'Healthcare providers and organizations\', \'Government agencies and policymakers\']}\n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they\'re thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:41:50,135 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:41:50,136 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:41:50,173 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B9A850>
+2025-12-30 16:41:50,174 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001552462BBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:41:50,193 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B0E8B0>
+2025-12-30 16:41:50,194 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:50,194 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:41:50,194 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:41:50,195 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:41:50,195 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:55,594 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:11:56 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'986'), (b'x-ratelimit-remaining-tokens', b'7667'), (b'x-ratelimit-reset-requests', b'20m9.6s'), (b'x-ratelimit-reset-tokens', b'2.497s'), (b'x-request-id', b'req_01kdqfa2tpfj69eg0pxpsn0hh5'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=BwNdd3c_5yUsaPzvBHHRH1TKzQ5YtX3YI3S.OdSsVvQ-1767093116-1.0.1.1-pObsXeHDqiFh2x7YVoI1tYDo7k01VS9VIJyKa3xUKjNlknTP5Ig7TWw7JpOdfqejjBMI3sDQ_U._TFdRuXiLPLPWT.HVJqDcD1HwJGuymLk; path=/; expires=Tue, 30-Dec-25 11:41:56 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b61194b8b002e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:41:55,596 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:41:55,597 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:41:55,599 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:41:55,599 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:41:55,599 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:41:55,599 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:11:56 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '986', 'x-ratelimit-remaining-tokens': '7667', 'x-ratelimit-reset-requests': '20m9.6s', 'x-ratelimit-reset-tokens': '2.497s', 'x-request-id': 'req_01kdqfa2tpfj69eg0pxpsn0hh5', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=BwNdd3c_5yUsaPzvBHHRH1TKzQ5YtX3YI3S.OdSsVvQ-1767093116-1.0.1.1-pObsXeHDqiFh2x7YVoI1tYDo7k01VS9VIJyKa3xUKjNlknTP5Ig7TWw7JpOdfqejjBMI3sDQ_U._TFdRuXiLPLPWT.HVJqDcD1HwJGuymLk; path=/; expires=Tue, 30-Dec-25 11:41:56 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b61194b8b002e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:41:55,604 - agent.empathy_research - INFO - Completed empathy_research in 5.47s
+2025-12-30 16:41:55,605 - src.pipeline.graph_builder - INFO - Completed empathy_research
+2025-12-30 16:41:55,607 - src.pipeline.graph_builder - INFO - Executing market_intelligence...
+2025-12-30 16:41:55,607 - agent.market_intelligence - INFO - Starting execution of market_intelligence
+2025-12-30 16:41:55,610 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-1c0b52a8-420b-46b5-9e8a-72b4f81fa2c1', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a market research analyst with expertise in competitive intelligence and market analysis.\n\nResearch and analyze the market for this business idea:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nDOMAIN: Healthcare and Assisted Living\n\nProvide comprehensive analysis including:\n\n1. Market Size and Growth\n   - Total addressable market (TAM)\n   - Serviceable addressable market (SAM)\n   - Growth rate and trends\n\n2. Competitive Landscape\n   - Direct competitors (at least 3-5)\n   - Indirect competitors\n   - Competitive advantages and disadvantages\n   - Market positioning opportunities\n\n3. Industry Trends\n   - Key trends driving the market\n   - Emerging technologies or approaches\n   - Regulatory changes\n\n4. Market Opportunities\n   - Underserved segments\n   - Geographic opportunities\n   - Timing advantages\n\nUse web search to find current, accurate market data.\nRespond in JSON format using exactly these keys: "market_size" (dict), "growth_rate" (str), "trends" (list), "opportunities" (list), "competitors" (list), "regulatory" (list).\n\nIMPORTANT: Use web search to find current market data, competitor information, and industry trends. This is critical for accuracy.'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:41:55,612 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:41:55,612 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:55,613 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:41:55,613 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:41:55,613 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:41:55,613 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:58,814 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:00 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'985'), (b'x-ratelimit-remaining-tokens', b'5168'), (b'x-ratelimit-reset-requests', b'21m36s'), (b'x-ratelimit-reset-tokens', b'21.24s'), (b'x-request-id', b'req_01kdqfa83gew6t5z04m9fj4cfp'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b61196d69e62e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:41:58,815 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:41:58,816 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:41:58,817 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:41:58,817 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:41:58,817 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:41:58,817 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:00 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '985', 'x-ratelimit-remaining-tokens': '5168', 'x-ratelimit-reset-requests': '21m36s', 'x-ratelimit-reset-tokens': '21.24s', 'x-request-id': 'req_01kdqfa83gew6t5z04m9fj4cfp', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b61196d69e62e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:41:58,820 - agent.market_intelligence - INFO - Completed market_intelligence in 3.21s
+2025-12-30 16:41:58,823 - src.pipeline.graph_builder - INFO - Completed market_intelligence
+2025-12-30 16:41:58,825 - src.pipeline.graph_builder - INFO - Executing ideation...
+2025-12-30 16:41:58,825 - agent.ideation - INFO - Starting execution of ideation
+2025-12-30 16:41:58,847 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:41:58,848 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:41:58,849 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:41:58,849 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:41:58,849 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:41:58,849 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:03,740 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:05 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'984'), (b'x-ratelimit-remaining-tokens', b'3740'), (b'x-ratelimit-reset-requests', b'23m2.4s'), (b'x-ratelimit-reset-tokens', b'31.95s'), (b'x-request-id', b'req_01kdqfab8sfk5rcgnpz908cdvy'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611981a8cf2e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:03,741 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:03,742 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:03,743 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:03,743 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:03,743 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:03,743 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:05 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '984', 'x-ratelimit-remaining-tokens': '3740', 'x-ratelimit-reset-requests': '23m2.4s', 'x-ratelimit-reset-tokens': '31.95s', 'x-request-id': 'req_01kdqfab8sfk5rcgnpz908cdvy', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611981a8cf2e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:03,745 - agent.ideation - INFO - Completed ideation in 4.92s
+2025-12-30 16:42:03,746 - src.pipeline.graph_builder - INFO - Completed ideation
+2025-12-30 16:42:03,748 - src.pipeline.graph_builder - INFO - Executing simulation...
+2025-12-30 16:42:03,748 - agent.simulation - INFO - Starting execution of simulation
+2025-12-30 16:42:03,763 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:03,764 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:42:03,765 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:42:03,765 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:42:03,789 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525D54E90>
+2025-12-30 16:42:03,789 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B88F50> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:42:03,806 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525CD05F0>
+2025-12-30 16:42:03,806 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:03,807 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:03,807 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:03,807 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:03,807 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:05,024 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:06 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'14400'), (b'x-ratelimit-limit-tokens', b'6000'), (b'x-ratelimit-remaining-requests', b'14399'), (b'x-ratelimit-remaining-tokens', b'5571'), (b'x-ratelimit-reset-requests', b'6s'), (b'x-ratelimit-reset-tokens', b'4.29s'), (b'x-request-id', b'req_01kdqfag5gfd1sdac9ynmy9ttf'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b6119a0a9472e9f-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:05,025 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:05,026 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:05,026 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:05,026 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:05,026 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:05,027 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:06 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '14400', 'x-ratelimit-limit-tokens': '6000', 'x-ratelimit-remaining-requests': '14399', 'x-ratelimit-remaining-tokens': '5571', 'x-ratelimit-reset-requests': '6s', 'x-ratelimit-reset-tokens': '4.29s', 'x-request-id': 'req_01kdqfag5gfd1sdac9ynmy9ttf', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b6119a0a9472e9f-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:05,028 - agent.simulation - INFO - Completed simulation in 1.28s
+2025-12-30 16:42:05,029 - src.pipeline.graph_builder - INFO - Completed simulation
+2025-12-30 16:42:05,030 - src.pipeline.graph_builder - INFO - Executing financial...
+2025-12-30 16:42:05,030 - agent.financial - INFO - Starting execution of financial
+2025-12-30 16:42:05,032 - agent.financial - INFO - Completed financial in 0.00s
+2025-12-30 16:42:05,033 - src.pipeline.graph_builder - INFO - Completed financial
+2025-12-30 16:42:05,034 - src.pipeline.graph_builder - INFO - Executing strategy...
+2025-12-30 16:42:05,034 - agent.strategy - INFO - Starting execution of strategy
+2025-12-30 16:42:05,053 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:05,054 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:05,055 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:05,055 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:05,055 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:05,055 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:12,561 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:13 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'983'), (b'x-ratelimit-remaining-tokens', b'1900'), (b'x-ratelimit-reset-requests', b'24m28.8s'), (b'x-ratelimit-reset-tokens', b'45.75s'), (b'x-request-id', b'req_01kdqfaharex9bamzgdq2wrztx'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b6119a87dbd2e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:12,561 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:12,562 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:12,563 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:12,563 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:12,563 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:12,563 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:13 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '983', 'x-ratelimit-remaining-tokens': '1900', 'x-ratelimit-reset-requests': '24m28.8s', 'x-ratelimit-reset-tokens': '45.75s', 'x-request-id': 'req_01kdqfaharex9bamzgdq2wrztx', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b6119a87dbd2e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:12,565 - agent.strategy - INFO - Completed strategy in 7.53s
+2025-12-30 16:42:12,566 - src.pipeline.graph_builder - INFO - Completed strategy
+2025-12-30 16:42:12,567 - src.pipeline.graph_builder - INFO - Executing bmc...
+2025-12-30 16:42:12,568 - agent.bmc - INFO - Starting execution of bmc
+2025-12-30 16:42:12,582 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:12,583 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:12,583 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:12,583 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:12,584 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:12,584 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:12,658 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:12:14 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'378'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b6119d77b7f2e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'6'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'983'), (b'x-ratelimit-remaining-tokens', b'12'), (b'x-ratelimit-reset-requests', b'24m28.8s'), (b'x-ratelimit-reset-tokens', b'59.91s'), (b'x-request-id', b'req_01kdqfarp6fmnrca5v369hat7d'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:12,659 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:12,659 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:12,659 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:12,660 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:12,660 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:12,660 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:12:14 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'cf-ray': '9b6119d77b7f2e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '6', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '983', 'x-ratelimit-remaining-tokens': '12', 'x-ratelimit-reset-requests': '24m28.8s', 'x-ratelimit-reset-tokens': '59.91s', 'x-request-id': 'req_01kdqfarp6fmnrca5v369hat7d', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:12,660 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:12,662 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:12,663 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:12,663 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2025-12-30 16:42:18,679 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:18,680 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:42:18,681 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:42:18,681 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:42:18,689 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B5AF10>
+2025-12-30 16:42:18,690 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001552462BBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:42:18,704 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B5B020>
+2025-12-30 16:42:18,704 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:18,705 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:18,705 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:18,705 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:18,706 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:24,191 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:25 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'982'), (b'x-ratelimit-remaining-tokens', b'143'), (b'x-ratelimit-reset-requests', b'25m55.199s'), (b'x-ratelimit-reset-tokens', b'58.927s'), (b'x-request-id', b'req_01kdqfaymyfn68ma5bh3t456kv'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b6119fdbee12e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:24,192 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:24,194 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:24,194 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:24,195 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:24,195 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:24,195 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:25 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '982', 'x-ratelimit-remaining-tokens': '143', 'x-ratelimit-reset-requests': '25m55.199s', 'x-ratelimit-reset-tokens': '58.927s', 'x-request-id': 'req_01kdqfaymyfn68ma5bh3t456kv', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b6119fdbee12e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:24,197 - agent.bmc - INFO - Completed bmc in 11.63s
+2025-12-30 16:42:24,197 - src.pipeline.graph_builder - INFO - Completed bmc
+2025-12-30 16:42:24,198 - src.pipeline.graph_builder - INFO - Executing validation...
+2025-12-30 16:42:24,199 - agent.validation - INFO - Starting execution of validation
+2025-12-30 16:42:24,215 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:24,216 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:42:24,225 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B1BB50>
+2025-12-30 16:42:24,226 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B896D0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:42:24,243 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B1BC50>
+2025-12-30 16:42:24,244 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:24,244 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:24,244 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:24,245 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:24,245 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:25,390 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:26 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'12000'), (b'x-ratelimit-remaining-requests', b'999'), (b'x-ratelimit-remaining-tokens', b'11300'), (b'x-ratelimit-reset-requests', b'1m26.4s'), (b'x-ratelimit-reset-tokens', b'3.5s'), (b'x-request-id', b'req_01kdqfb42jeyzaxebbje2pgxev'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Set-Cookie', b'__cf_bm=oh7Iq2JQl4_rRTPC.sMNb_LBJ.r2z6TQTCvi7zMEY80-1767093146-1.0.1.1-QMt9aoCl0NrF6QFH2oHmE4_Q_SUSo8D9.P1u6F5x.cvdjAt4vxgDhtqfglWVv.8HWKsH9KmURfutkPQq.PqGgWgkRb6pXStmmuxNEu3mjRI; path=/; expires=Tue, 30-Dec-25 11:42:26 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611a20697a2e8a-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:25,391 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:25,391 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:25,392 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:25,392 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:25,392 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:25,392 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:26 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '12000', 'x-ratelimit-remaining-requests': '999', 'x-ratelimit-remaining-tokens': '11300', 'x-ratelimit-reset-requests': '1m26.4s', 'x-ratelimit-reset-tokens': '3.5s', 'x-request-id': 'req_01kdqfb42jeyzaxebbje2pgxev', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'set-cookie': '__cf_bm=oh7Iq2JQl4_rRTPC.sMNb_LBJ.r2z6TQTCvi7zMEY80-1767093146-1.0.1.1-QMt9aoCl0NrF6QFH2oHmE4_Q_SUSo8D9.P1u6F5x.cvdjAt4vxgDhtqfglWVv.8HWKsH9KmURfutkPQq.PqGgWgkRb6pXStmmuxNEu3mjRI; path=/; expires=Tue, 30-Dec-25 11:42:26 GMT; domain=.groq.com; HttpOnly; Secure; SameSite=None', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611a20697a2e8a-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:25,394 - agent.validation - INFO - Completed validation in 1.20s
+2025-12-30 16:42:25,394 - src.pipeline.graph_builder - INFO - Completed validation
+2025-12-30 16:42:25,395 - agent.orchestrator - INFO - Critical gaps found: 8, iterating
+2025-12-30 16:42:25,396 - src.pipeline.graph_builder - INFO - Iteration 1: Quality needs improvement
+2025-12-30 16:42:25,397 - src.pipeline.graph_builder - INFO - Executing empathy_research...
+2025-12-30 16:42:25,397 - agent.empathy_research - INFO - Starting execution of empathy_research
+2025-12-30 16:42:25,399 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-3083d377-2e46-46c0-a1c5-f420a54a01ab', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nTARGET AUDIENCE: {\'primary\': \'Assisted living facilities and their caregivers\', \'secondary\': [\'Residents and their families\', \'Healthcare providers and organizations\', \'Government agencies and policymakers\']}\n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they\'re thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:25,400 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:25,401 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:25,402 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:25,403 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:25,403 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:25,403 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:25,482 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:12:26 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'377'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611a279ad02e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'2'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'982'), (b'x-ratelimit-remaining-tokens', b'171'), (b'x-ratelimit-reset-requests', b'25m55.199s'), (b'x-ratelimit-reset-tokens', b'58.717s'), (b'x-request-id', b'req_01kdqfb575ffb8dwhw8k4428m3'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:25,483 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:25,485 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:25,485 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:25,486 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:25,486 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:25,487 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:12:26 GMT', 'content-type': 'application/json', 'content-length': '377', 'connection': 'keep-alive', 'cf-ray': '9b611a279ad02e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '2', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '982', 'x-ratelimit-remaining-tokens': '171', 'x-ratelimit-reset-requests': '25m55.199s', 'x-ratelimit-reset-tokens': '58.717s', 'x-request-id': 'req_01kdqfb575ffb8dwhw8k4428m3', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:25,487 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:25,488 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:25,489 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:25,489 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2025-12-30 16:42:27,490 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-3083d377-2e46-46c0-a1c5-f420a54a01ab', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nTARGET AUDIENCE: {\'primary\': \'Assisted living facilities and their caregivers\', \'secondary\': [\'Residents and their families\', \'Healthcare providers and organizations\', \'Government agencies and policymakers\']}\n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they\'re thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:27,491 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:27,492 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:27,493 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:27,493 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:27,493 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:27,493 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:33,849 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:35 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'981'), (b'x-ratelimit-remaining-tokens', b'114'), (b'x-ratelimit-reset-requests', b'27m21.6s'), (b'x-ratelimit-reset-tokens', b'59.145s'), (b'x-request-id', b'req_01kdqfb77vfp18c20yksdamdj6'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611a34b8c42e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:33,850 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:33,850 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:33,852 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:33,853 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:33,853 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:33,853 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:35 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '981', 'x-ratelimit-remaining-tokens': '114', 'x-ratelimit-reset-requests': '27m21.6s', 'x-ratelimit-reset-tokens': '59.145s', 'x-request-id': 'req_01kdqfb77vfp18c20yksdamdj6', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611a34b8c42e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:33,855 - agent.empathy_research - INFO - Completed empathy_research in 8.46s
+2025-12-30 16:42:33,861 - src.pipeline.graph_builder - INFO - Completed empathy_research
+2025-12-30 16:42:33,862 - src.pipeline.graph_builder - INFO - Executing market_intelligence...
+2025-12-30 16:42:33,863 - agent.market_intelligence - INFO - Starting execution of market_intelligence
+2025-12-30 16:42:33,864 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-c7adff7b-cdf1-4a9f-8a63-89132e3db934', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a market research analyst with expertise in competitive intelligence and market analysis.\n\nResearch and analyze the market for this business idea:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nDOMAIN: Healthcare and Assisted Living\n\nProvide comprehensive analysis including:\n\n1. Market Size and Growth\n   - Total addressable market (TAM)\n   - Serviceable addressable market (SAM)\n   - Growth rate and trends\n\n2. Competitive Landscape\n   - Direct competitors (at least 3-5)\n   - Indirect competitors\n   - Competitive advantages and disadvantages\n   - Market positioning opportunities\n\n3. Industry Trends\n   - Key trends driving the market\n   - Emerging technologies or approaches\n   - Regulatory changes\n\n4. Market Opportunities\n   - Underserved segments\n   - Geographic opportunities\n   - Timing advantages\n\nUse web search to find current, accurate market data.\nRespond in JSON format using exactly these keys: "market_size" (dict), "growth_rate" (str), "trends" (list), "opportunities" (list), "competitors" (list), "regulatory" (list).\n\nIMPORTANT: Use web search to find current market data, competitor information, and industry trends. This is critical for accuracy.'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:33,865 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:33,866 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:33,866 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:33,867 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:33,867 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:33,867 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:33,912 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:12:35 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'377'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611a5c8b5c2e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'3'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'981'), (b'x-ratelimit-remaining-tokens', b'14'), (b'x-ratelimit-reset-requests', b'27m21.6s'), (b'x-ratelimit-reset-tokens', b'59.894s'), (b'x-request-id', b'req_01kdqfbdexf009f2gghqkw75sa'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:33,913 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:33,914 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:33,914 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:33,914 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:33,914 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:33,914 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:12:35 GMT', 'content-type': 'application/json', 'content-length': '377', 'connection': 'keep-alive', 'cf-ray': '9b611a5c8b5c2e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '3', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '981', 'x-ratelimit-remaining-tokens': '14', 'x-ratelimit-reset-requests': '27m21.6s', 'x-ratelimit-reset-tokens': '59.894s', 'x-request-id': 'req_01kdqfbdexf009f2gghqkw75sa', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:33,915 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:33,916 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:33,916 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:33,916 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-30 16:42:36,920 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-c7adff7b-cdf1-4a9f-8a63-89132e3db934', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a market research analyst with expertise in competitive intelligence and market analysis.\n\nResearch and analyze the market for this business idea:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nDOMAIN: Healthcare and Assisted Living\n\nProvide comprehensive analysis including:\n\n1. Market Size and Growth\n   - Total addressable market (TAM)\n   - Serviceable addressable market (SAM)\n   - Growth rate and trends\n\n2. Competitive Landscape\n   - Direct competitors (at least 3-5)\n   - Indirect competitors\n   - Competitive advantages and disadvantages\n   - Market positioning opportunities\n\n3. Industry Trends\n   - Key trends driving the market\n   - Emerging technologies or approaches\n   - Regulatory changes\n\n4. Market Opportunities\n   - Underserved segments\n   - Geographic opportunities\n   - Timing advantages\n\nUse web search to find current, accurate market data.\nRespond in JSON format using exactly these keys: "market_size" (dict), "growth_rate" (str), "trends" (list), "opportunities" (list), "competitors" (list), "regulatory" (list).\n\nIMPORTANT: Use web search to find current market data, competitor information, and industry trends. This is critical for accuracy.'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:36,922 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:36,924 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:36,926 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:36,926 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:36,926 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:36,926 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:40,640 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:42 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'980'), (b'x-ratelimit-remaining-tokens', b'50'), (b'x-ratelimit-reset-requests', b'28m48s'), (b'x-ratelimit-reset-tokens', b'59.625s'), (b'x-request-id', b'req_01kdqfbgekfpxbcw12meb7ncae'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611a6fa83d2e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:40,641 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:40,641 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:40,642 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:40,642 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:40,642 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:40,642 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:42 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '980', 'x-ratelimit-remaining-tokens': '50', 'x-ratelimit-reset-requests': '28m48s', 'x-ratelimit-reset-tokens': '59.625s', 'x-request-id': 'req_01kdqfbgekfpxbcw12meb7ncae', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611a6fa83d2e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:40,644 - agent.market_intelligence - INFO - Completed market_intelligence in 6.78s
+2025-12-30 16:42:40,644 - src.pipeline.graph_builder - INFO - Completed market_intelligence
+2025-12-30 16:42:40,646 - src.pipeline.graph_builder - INFO - Executing ideation...
+2025-12-30 16:42:40,646 - agent.ideation - INFO - Starting execution of ideation
+2025-12-30 16:42:40,648 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-3fb45866-e4c9-4d4c-a4b1-1a163c7769c3', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a creative innovation strategist specializing in solution ideation.\n\nGiven this validated problem and market context:\n\nPROBLEM: {\'description\': \'Caring for individuals with cognitive or physical impairments in assisted living facilities can be challenging and labor-intensive.\', \'specific_issues\': [\'Inefficient workflow management\', \'Insufficient staffing\', \'Difficulty in providing personalized care\', \'Risk of errors and accidents\']}\nMARKET CONTEXT: {\'market_size\': {}, \'growth_rate\': None, \'trends\': [], \'opportunities\': [], \'threats\': []}\nUSER NEEDS: \n\nGenerate multiple solution alternatives using:\n\n1. Core Solution Variations (3-5 different approaches)\n2. Feature Sets for each variation\n3. MVP Recommendations (what to build first)\n4. Value Proposition Options for different segments\n5. Business Model Patterns to consider:\n   - Subscription\n   - Freemium\n   - Marketplace\n   - Transaction-based\n   - Enterprise licensing\n   - Other creative models\n\nApply SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) to generate creative variations.\nRespond in JSON format using exactly these keys: "solution_alternatives" (list), "feature_sets" (list), "mvp_recommendations" (dict), "value_propositions" (list), "business_models" (list).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:40,649 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:40,650 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:40,650 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:40,650 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:40,651 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:40,652 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:40,701 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:12:42 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'378'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611a86e8202e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'3'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'980'), (b'x-ratelimit-remaining-tokens', b'8'), (b'x-ratelimit-reset-requests', b'28m48s'), (b'x-ratelimit-reset-tokens', b'59.94s'), (b'x-request-id', b'req_01kdqfbm2tfqc9tyz59bdcb723'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:40,702 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:40,703 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:40,703 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:40,703 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:40,704 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:40,704 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:12:42 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'cf-ray': '9b611a86e8202e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '3', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '980', 'x-ratelimit-remaining-tokens': '8', 'x-ratelimit-reset-requests': '28m48s', 'x-ratelimit-reset-tokens': '59.94s', 'x-request-id': 'req_01kdqfbm2tfqc9tyz59bdcb723', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:40,704 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:40,706 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:40,706 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:40,706 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-30 16:42:43,707 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-3fb45866-e4c9-4d4c-a4b1-1a163c7769c3', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a creative innovation strategist specializing in solution ideation.\n\nGiven this validated problem and market context:\n\nPROBLEM: {\'description\': \'Caring for individuals with cognitive or physical impairments in assisted living facilities can be challenging and labor-intensive.\', \'specific_issues\': [\'Inefficient workflow management\', \'Insufficient staffing\', \'Difficulty in providing personalized care\', \'Risk of errors and accidents\']}\nMARKET CONTEXT: {\'market_size\': {}, \'growth_rate\': None, \'trends\': [], \'opportunities\': [], \'threats\': []}\nUSER NEEDS: \n\nGenerate multiple solution alternatives using:\n\n1. Core Solution Variations (3-5 different approaches)\n2. Feature Sets for each variation\n3. MVP Recommendations (what to build first)\n4. Value Proposition Options for different segments\n5. Business Model Patterns to consider:\n   - Subscription\n   - Freemium\n   - Marketplace\n   - Transaction-based\n   - Enterprise licensing\n   - Other creative models\n\nApply SCAMPER technique (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) to generate creative variations.\nRespond in JSON format using exactly these keys: "solution_alternatives" (list), "feature_sets" (list), "mvp_recommendations" (dict), "value_propositions" (list), "business_models" (list).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:42:43,709 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:43,710 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:43,710 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:43,710 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:43,711 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:43,711 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:48,014 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:49 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'979'), (b'x-ratelimit-remaining-tokens', b'64'), (b'x-ratelimit-reset-requests', b'30m14.4s'), (b'x-ratelimit-reset-tokens', b'59.519s'), (b'x-request-id', b'req_01kdqfbq2qf128w0sxbrhay58t'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611a9a1bc42e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:48,015 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:48,027 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:48,028 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:48,029 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:48,029 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:48,029 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:49 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '979', 'x-ratelimit-remaining-tokens': '64', 'x-ratelimit-reset-requests': '30m14.4s', 'x-ratelimit-reset-tokens': '59.519s', 'x-request-id': 'req_01kdqfbq2qf128w0sxbrhay58t', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611a9a1bc42e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:48,031 - agent.ideation - INFO - Completed ideation in 7.38s
+2025-12-30 16:42:48,031 - src.pipeline.graph_builder - INFO - Completed ideation
+2025-12-30 16:42:48,033 - src.pipeline.graph_builder - INFO - Executing simulation...
+2025-12-30 16:42:48,033 - agent.simulation - INFO - Starting execution of simulation
+2025-12-30 16:42:48,045 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:48,046 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:42:48,046 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:42:48,046 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:42:48,060 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525C16E40>
+2025-12-30 16:42:48,061 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B88F50> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:42:48,073 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525C17110>
+2025-12-30 16:42:48,074 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:48,074 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:48,074 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:48,074 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:48,084 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:49,110 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:12:50 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'14400'), (b'x-ratelimit-limit-tokens', b'6000'), (b'x-ratelimit-remaining-requests', b'14399'), (b'x-ratelimit-remaining-tokens', b'5612'), (b'x-ratelimit-reset-requests', b'6s'), (b'x-ratelimit-reset-tokens', b'3.88s'), (b'x-request-id', b'req_01kdqfbvb1f1hverk4qx96rj9m'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611ab549302e8a-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:49,111 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:49,112 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:49,113 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:49,113 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:49,113 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:49,113 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:12:50 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '14400', 'x-ratelimit-limit-tokens': '6000', 'x-ratelimit-remaining-requests': '14399', 'x-ratelimit-remaining-tokens': '5612', 'x-ratelimit-reset-requests': '6s', 'x-ratelimit-reset-tokens': '3.88s', 'x-request-id': 'req_01kdqfbvb1f1hverk4qx96rj9m', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611ab549302e8a-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:49,115 - agent.simulation - INFO - Completed simulation in 1.08s
+2025-12-30 16:42:49,115 - src.pipeline.graph_builder - INFO - Completed simulation
+2025-12-30 16:42:49,116 - src.pipeline.graph_builder - INFO - Executing financial...
+2025-12-30 16:42:49,116 - agent.financial - INFO - Starting execution of financial
+2025-12-30 16:42:49,118 - agent.financial - INFO - Completed financial in 0.00s
+2025-12-30 16:42:49,118 - src.pipeline.graph_builder - INFO - Completed financial
+2025-12-30 16:42:49,121 - src.pipeline.graph_builder - INFO - Executing strategy...
+2025-12-30 16:42:49,121 - agent.strategy - INFO - Starting execution of strategy
+2025-12-30 16:42:49,128 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:49,129 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:49,129 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:49,129 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:49,130 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:49,130 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:49,189 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:12:50 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'378'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611abc08032e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'3'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'979'), (b'x-ratelimit-remaining-tokens', b'156'), (b'x-ratelimit-reset-requests', b'30m14.4s'), (b'x-ratelimit-reset-tokens', b'58.83s'), (b'x-request-id', b'req_01kdqfbwccf1qas2r6z7jrgtwk'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:49,190 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:49,191 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:49,192 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:49,192 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:49,192 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:49,192 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:12:50 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'cf-ray': '9b611abc08032e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '3', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '979', 'x-ratelimit-remaining-tokens': '156', 'x-ratelimit-reset-requests': '30m14.4s', 'x-ratelimit-reset-tokens': '58.83s', 'x-request-id': 'req_01kdqfbwccf1qas2r6z7jrgtwk', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:49,193 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:49,194 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:49,194 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:49,195 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-30 16:42:52,207 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:52,207 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:52,209 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:52,209 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:52,209 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:52,210 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:59,243 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:00 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'978'), (b'x-ratelimit-remaining-tokens', b'132'), (b'x-ratelimit-reset-requests', b'31m40.8s'), (b'x-ratelimit-reset-tokens', b'59.01s'), (b'x-request-id', b'req_01kdqfbzcrfrha13g4etf6mb2e'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611acf2bc32e90-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:59,244 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:42:59,245 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:59,246 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:59,246 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:59,246 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:59,246 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:00 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '978', 'x-ratelimit-remaining-tokens': '132', 'x-ratelimit-reset-requests': '31m40.8s', 'x-ratelimit-reset-tokens': '59.01s', 'x-request-id': 'req_01kdqfbzcrfrha13g4etf6mb2e', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611acf2bc32e90-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:59,248 - agent.strategy - INFO - Completed strategy in 10.13s
+2025-12-30 16:42:59,249 - src.pipeline.graph_builder - INFO - Completed strategy
+2025-12-30 16:42:59,253 - src.pipeline.graph_builder - INFO - Executing bmc...
+2025-12-30 16:42:59,257 - agent.bmc - INFO - Starting execution of bmc
+2025-12-30 16:42:59,275 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:42:59,275 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:59,276 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:42:59,276 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:42:59,277 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:42:59,277 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:42:59,332 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:00 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'376'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611afb5e702e90-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'5'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'978'), (b'x-ratelimit-remaining-tokens', b'11'), (b'x-ratelimit-reset-requests', b'31m40.8s'), (b'x-ratelimit-reset-tokens', b'59.917s'), (b'x-request-id', b'req_01kdqfc699f2ptjqjzr8s236yr'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:42:59,332 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:42:59,333 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:42:59,333 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:42:59,334 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:42:59,335 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:42:59,335 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:00 GMT', 'content-type': 'application/json', 'content-length': '376', 'connection': 'keep-alive', 'cf-ray': '9b611afb5e702e90-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '5', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '978', 'x-ratelimit-remaining-tokens': '11', 'x-ratelimit-reset-requests': '31m40.8s', 'x-ratelimit-reset-tokens': '59.917s', 'x-request-id': 'req_01kdqfc699f2ptjqjzr8s236yr', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:42:59,336 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:42:59,337 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:42:59,337 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:42:59,337 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 5.000000 seconds
+2025-12-30 16:43:04,359 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:04,360 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:43:04,361 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:43:04,361 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:43:04,372 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B9EA50>
+2025-12-30 16:43:04,372 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001552462BBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:43:04,388 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525B9E430>
+2025-12-30 16:43:04,388 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:04,389 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:04,389 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:04,390 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:04,390 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:09,959 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:11 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'977'), (b'x-ratelimit-remaining-tokens', b'78'), (b'x-ratelimit-reset-requests', b'33m7.2s'), (b'x-ratelimit-reset-tokens', b'59.415s'), (b'x-request-id', b'req_01kdqfcbdqfsjatqm9ngyetqc9'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611b1b49122e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:09,960 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:09,961 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:09,962 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:09,962 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:09,962 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:09,963 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:11 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '977', 'x-ratelimit-remaining-tokens': '78', 'x-ratelimit-reset-requests': '33m7.2s', 'x-ratelimit-reset-tokens': '59.415s', 'x-request-id': 'req_01kdqfcbdqfsjatqm9ngyetqc9', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611b1b49122e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:09,965 - agent.bmc - INFO - Completed bmc in 10.71s
+2025-12-30 16:43:09,965 - src.pipeline.graph_builder - INFO - Completed bmc
+2025-12-30 16:43:09,967 - src.pipeline.graph_builder - INFO - Executing validation...
+2025-12-30 16:43:09,967 - agent.validation - INFO - Starting execution of validation
+2025-12-30 16:43:09,973 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-e59ac8a8-9b73-47a8-b0dd-e50420520327', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a business model validation expert and quality assurance specialist.\n\nReview this Business Model Canvas for completeness, consistency, and quality:\n\nBUSINESS MODEL CANVAS:\n{\'customer_segments\': [], \'value_propositions\': [], \'channels\': [], \'customer_relationships\': [], \'revenue_streams\': [], \'key_resources\': [], \'key_activities\': [], \'key_partnerships\': [], \'cost_structure\': {}, \'metadata\': {\'created_at\': \'2025-12-30T16:43:09.965063\', \'idea\': \'agentic ai workflow for assisted living\', \'version\': \'1.0\'}}\n\nSUPPORTING DATA:\n{\'market\': {\'market_size\': {}, \'growth_rate\': None, \'trends\': [], \'opportunities\': [], \'threats\': []}, \'financial\': {\'cac\': 50, \'ltv\': 560.0, \'ltv_cac_ratio\': 11.2, \'monthly_revenue_per_user\': 40.0, \'monthly_cost_per_user\': 6.2, \'gross_margin\': 0.845, \'contribution_margin\': 33.8, \'payback_period_months\': 1.4792899408284026}, \'personas\': 8}\n\nPerform comprehensive validation:\n\n1. Completeness Check\n   - Are all 9 components filled with sufficient detail?\n   - Are there missing critical elements?\n\n2. Consistency Check\n   - Do value propositions align with customer segments?\n   - Do revenue streams match the value delivery?\n   - Are costs aligned with activities and resources?\n   - Do channels match customer preferences?\n\n3. Quality Assessment\n   - Is the BMC specific enough (not generic)?\n   - Are assumptions realistic?\n   - Is differentiation clear?\n   - Are metrics and numbers credible?\n\n4. Risk Assessment\n   - What are the critical assumptions that need validation?\n   - What are the biggest risks?\n   - What could make this fail?\n\nProvide:\n- Overall quality score (0-100)\n- Completeness score (0-100)\n- Consistency score (0-100)\n- List of gaps and issues\n- Prioritized recommendations for improvement\n\nRespond in JSON format using exactly these keys: "quality_score" (int), "completeness_score" (int), "consistency_score" (int), "gaps" (list), "recommendations" (list), "is_complete" (bool).'}], 'model': 'llama-3.3-70b-versatile', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:43:09,975 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:09,975 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:43:09,976 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:43:09,976 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:43:09,990 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525D64120>
+2025-12-30 16:43:09,990 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B896D0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:43:10,008 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x000001552594F650>
+2025-12-30 16:43:10,009 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:10,009 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:10,010 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:10,010 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:10,010 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:10,913 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:12 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'12000'), (b'x-ratelimit-remaining-requests', b'998'), (b'x-ratelimit-remaining-tokens', b'11468'), (b'x-ratelimit-reset-requests', b'2m52.8s'), (b'x-ratelimit-reset-tokens', b'2.66s'), (b'x-request-id', b'req_01kdqfcgsffm7rsbm864f616aw'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611b3e6e4c2e8d-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:10,914 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:10,915 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:10,916 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:10,916 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:10,916 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:10,916 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:12 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '12000', 'x-ratelimit-remaining-requests': '998', 'x-ratelimit-remaining-tokens': '11468', 'x-ratelimit-reset-requests': '2m52.8s', 'x-ratelimit-reset-tokens': '2.66s', 'x-request-id': 'req_01kdqfcgsffm7rsbm864f616aw', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611b3e6e4c2e8d-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:10,918 - agent.validation - INFO - Completed validation in 0.95s
+2025-12-30 16:43:10,919 - src.pipeline.graph_builder - INFO - Completed validation
+2025-12-30 16:43:10,921 - agent.orchestrator - INFO - Critical gaps found: 9, iterating
+2025-12-30 16:43:10,922 - src.pipeline.graph_builder - INFO - Iteration 1: Quality needs improvement
+2025-12-30 16:43:10,923 - src.pipeline.graph_builder - INFO - Executing empathy_research...
+2025-12-30 16:43:10,923 - agent.empathy_research - INFO - Starting execution of empathy_research
+2025-12-30 16:43:10,925 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-ecfe48d8-1b8a-40eb-84ef-34c0562e47be', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nTARGET AUDIENCE: {\'primary\': \'Assisted living facilities and their caregivers\', \'secondary\': [\'Residents and their families\', \'Healthcare providers and organizations\', \'Government agencies and policymakers\']}\n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they\'re thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:43:10,926 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:10,927 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:10,927 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:10,928 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:10,928 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:10,928 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:10,982 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:12 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'377'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611b4429c92e97-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'2'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'977'), (b'x-ratelimit-remaining-tokens', b'135'), (b'x-ratelimit-reset-requests', b'33m7.2s'), (b'x-ratelimit-reset-tokens', b'58.987s'), (b'x-request-id', b'req_01kdqfchn5f4z9fydfwe82h90r'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:10,983 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:43:10,985 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:10,985 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:10,986 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:10,986 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:10,986 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:12 GMT', 'content-type': 'application/json', 'content-length': '377', 'connection': 'keep-alive', 'cf-ray': '9b611b4429c92e97-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '2', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '977', 'x-ratelimit-remaining-tokens': '135', 'x-ratelimit-reset-requests': '33m7.2s', 'x-ratelimit-reset-tokens': '58.987s', 'x-request-id': 'req_01kdqfchn5f4z9fydfwe82h90r', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:10,986 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:43:10,988 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:43:10,988 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:43:10,988 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2025-12-30 16:43:12,990 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-ecfe48d8-1b8a-40eb-84ef-34c0562e47be', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a design thinking expert specializing in user empathy and persona development.\n\nBased on this business idea and target audience:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nTARGET AUDIENCE: {\'primary\': \'Assisted living facilities and their caregivers\', \'secondary\': [\'Residents and their families\', \'Healthcare providers and organizations\', \'Government agencies and policymakers\']}\n\nCreate 3-5 detailed user personas including:\n- Demographics (age, occupation, location, income level)\n- Psychographics (values, motivations, lifestyle)\n- Goals and aspirations\n- Pain points and challenges\n- Current behaviors and solutions they use\n- Preferred communication channels\n\nFor each persona, also create an empathy map showing what they:\n- Say (quotes, concerns they express)\n- Think (what they\'re thinking, worries)\n- Do (actions, behaviors)\n- Feel (emotions, frustrations)\n\nMake the personas realistic and based on actual user research patterns.\nRespond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict).'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:43:12,992 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:12,992 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:12,993 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:12,993 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:12,994 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:12,994 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:17,681 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:19 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'976'), (b'x-ratelimit-remaining-tokens', b'78'), (b'x-ratelimit-reset-requests', b'34m33.6s'), (b'x-ratelimit-reset-tokens', b'59.415s'), (b'x-request-id', b'req_01kdqfcknmft8s5pzsrcee4w57'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611b5118282e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:17,682 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:17,683 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:17,685 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:17,685 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:17,685 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:17,686 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:19 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '976', 'x-ratelimit-remaining-tokens': '78', 'x-ratelimit-reset-requests': '34m33.6s', 'x-ratelimit-reset-tokens': '59.415s', 'x-request-id': 'req_01kdqfcknmft8s5pzsrcee4w57', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611b5118282e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:17,688 - agent.empathy_research - INFO - Completed empathy_research in 6.76s
+2025-12-30 16:43:17,688 - src.pipeline.graph_builder - INFO - Completed empathy_research
+2025-12-30 16:43:17,690 - src.pipeline.graph_builder - INFO - Executing market_intelligence...
+2025-12-30 16:43:17,690 - agent.market_intelligence - INFO - Starting execution of market_intelligence
+2025-12-30 16:43:17,693 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-1587e8e6-9c64-4a80-ab8e-8d5bfe9deab1', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a market research analyst with expertise in competitive intelligence and market analysis.\n\nResearch and analyze the market for this business idea:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nDOMAIN: Healthcare and Assisted Living\n\nProvide comprehensive analysis including:\n\n1. Market Size and Growth\n   - Total addressable market (TAM)\n   - Serviceable addressable market (SAM)\n   - Growth rate and trends\n\n2. Competitive Landscape\n   - Direct competitors (at least 3-5)\n   - Indirect competitors\n   - Competitive advantages and disadvantages\n   - Market positioning opportunities\n\n3. Industry Trends\n   - Key trends driving the market\n   - Emerging technologies or approaches\n   - Regulatory changes\n\n4. Market Opportunities\n   - Underserved segments\n   - Geographic opportunities\n   - Timing advantages\n\nUse web search to find current, accurate market data.\nRespond in JSON format using exactly these keys: "market_size" (dict), "growth_rate" (str), "trends" (list), "opportunities" (list), "competitors" (list), "regulatory" (list).\n\nIMPORTANT: Use web search to find current market data, competitor information, and industry trends. This is critical for accuracy.'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:43:17,694 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:17,694 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:17,695 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:17,695 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:17,695 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:17,695 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:17,743 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:19 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'376'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611b6e7d182e97-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'3'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'976'), (b'x-ratelimit-remaining-tokens', b'8'), (b'x-ratelimit-reset-requests', b'34m33.6s'), (b'x-ratelimit-reset-tokens', b'59.94s'), (b'x-request-id', b'req_01kdqfcr8nftqv35xf5abdrqjy'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:17,744 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:43:17,745 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:17,745 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:17,745 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:17,745 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:17,745 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:19 GMT', 'content-type': 'application/json', 'content-length': '376', 'connection': 'keep-alive', 'cf-ray': '9b611b6e7d182e97-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '3', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '976', 'x-ratelimit-remaining-tokens': '8', 'x-ratelimit-reset-requests': '34m33.6s', 'x-ratelimit-reset-tokens': '59.94s', 'x-request-id': 'req_01kdqfcr8nftqv35xf5abdrqjy', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:17,746 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:43:17,747 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:43:17,747 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:43:17,748 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-30 16:43:20,749 - groq._base_client - DEBUG - Request options: {'method': 'post', 'url': '/openai/v1/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-1587e8e6-9c64-4a80-ab8e-8d5bfe9deab1', 'json_data': {'messages': [{'role': 'user', 'content': 'You are a market research analyst with expertise in competitive intelligence and market analysis.\n\nResearch and analyze the market for this business idea:\n\nIDEA: {\'description\': \'An AI-powered workflow platform that assists caregivers in managing daily tasks, providing personalized care, and ensuring resident safety.\', \'key_components\': [\'AI-driven task assignment\', \'Personalized care planning\', \'Real-time monitoring and alert system\', \'Caregiver support and training\']}\nDOMAIN: Healthcare and Assisted Living\n\nProvide comprehensive analysis including:\n\n1. Market Size and Growth\n   - Total addressable market (TAM)\n   - Serviceable addressable market (SAM)\n   - Growth rate and trends\n\n2. Competitive Landscape\n   - Direct competitors (at least 3-5)\n   - Indirect competitors\n   - Competitive advantages and disadvantages\n   - Market positioning opportunities\n\n3. Industry Trends\n   - Key trends driving the market\n   - Emerging technologies or approaches\n   - Regulatory changes\n\n4. Market Opportunities\n   - Underserved segments\n   - Geographic opportunities\n   - Timing advantages\n\nUse web search to find current, accurate market data.\nRespond in JSON format using exactly these keys: "market_size" (dict), "growth_rate" (str), "trends" (list), "opportunities" (list), "competitors" (list), "regulatory" (list).\n\nIMPORTANT: Use web search to find current market data, competitor information, and industry trends. This is critical for accuracy.'}], 'model': 'openai/gpt-oss-120b', 'max_tokens': 4000, 'n': 1, 'reasoning_effort': None, 'reasoning_format': None, 'service_tier': 'on_demand', 'stop': None, 'stream': False, 'temperature': 0.7}}
+2025-12-30 16:43:20,758 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:20,759 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:20,760 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:20,760 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:20,761 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:20,761 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:25,557 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:26 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'975'), (b'x-ratelimit-remaining-tokens', b'45'), (b'x-ratelimit-reset-requests', b'36m0s'), (b'x-ratelimit-reset-tokens', b'59.662s'), (b'x-request-id', b'req_01kdqfcv8ffnfrtqkd7vdrygbm'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611b819fc02e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:25,558 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:25,559 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:25,560 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:25,561 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:25,561 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:25,561 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:26 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '975', 'x-ratelimit-remaining-tokens': '45', 'x-ratelimit-reset-requests': '36m0s', 'x-ratelimit-reset-tokens': '59.662s', 'x-request-id': 'req_01kdqfcv8ffnfrtqkd7vdrygbm', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611b819fc02e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:25,563 - agent.market_intelligence - INFO - Completed market_intelligence in 7.87s
+2025-12-30 16:43:25,563 - src.pipeline.graph_builder - INFO - Completed market_intelligence
+2025-12-30 16:43:25,565 - src.pipeline.graph_builder - INFO - Executing ideation...
+2025-12-30 16:43:25,566 - agent.ideation - INFO - Starting execution of ideation
+2025-12-30 16:43:25,596 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:25,597 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:25,597 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:25,598 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:25,598 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:25,598 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:25,652 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:27 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'376'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611b9fdddc2e97-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'4'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'975'), (b'x-ratelimit-remaining-tokens', b'12'), (b'x-ratelimit-reset-requests', b'36m0s'), (b'x-ratelimit-reset-tokens', b'59.91s'), (b'x-request-id', b'req_01kdqfczzkf6mv3pt0xnvnj90x'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:25,653 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:43:25,654 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:25,654 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:25,654 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:25,654 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:25,654 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:27 GMT', 'content-type': 'application/json', 'content-length': '376', 'connection': 'keep-alive', 'cf-ray': '9b611b9fdddc2e97-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '4', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '975', 'x-ratelimit-remaining-tokens': '12', 'x-ratelimit-reset-requests': '36m0s', 'x-ratelimit-reset-tokens': '59.91s', 'x-request-id': 'req_01kdqfczzkf6mv3pt0xnvnj90x', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:25,655 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:43:25,657 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:43:25,657 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:43:25,657 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 4.000000 seconds
+2025-12-30 16:43:29,681 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:29,681 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:29,682 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:29,682 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:29,683 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:29,683 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:34,651 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:36 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'974'), (b'x-ratelimit-remaining-tokens', b'97'), (b'x-ratelimit-reset-requests', b'37m26.4s'), (b'x-ratelimit-reset-tokens', b'59.272s'), (b'x-request-id', b'req_01kdqfd3zdfw6s2wvt98ks4rc7'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611bb96d242e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:34,652 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:34,654 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:34,655 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:34,655 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:34,656 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:34,656 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:36 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '974', 'x-ratelimit-remaining-tokens': '97', 'x-ratelimit-reset-requests': '37m26.4s', 'x-ratelimit-reset-tokens': '59.272s', 'x-request-id': 'req_01kdqfd3zdfw6s2wvt98ks4rc7', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611bb96d242e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:34,657 - agent.ideation - INFO - Completed ideation in 9.09s
+2025-12-30 16:43:34,657 - src.pipeline.graph_builder - INFO - Completed ideation
+2025-12-30 16:43:34,658 - src.pipeline.graph_builder - INFO - Executing simulation...
+2025-12-30 16:43:34,659 - agent.simulation - INFO - Starting execution of simulation
+2025-12-30 16:43:34,669 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:34,669 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:43:34,670 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:43:34,670 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:43:34,676 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525DAEB10>
+2025-12-30 16:43:34,677 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B88F50> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:43:34,687 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x00000155259BA0A0>
+2025-12-30 16:43:34,687 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:34,688 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:34,688 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:34,688 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:34,688 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:35,680 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:37 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'14400'), (b'x-ratelimit-limit-tokens', b'6000'), (b'x-ratelimit-remaining-requests', b'14399'), (b'x-ratelimit-remaining-tokens', b'5554'), (b'x-ratelimit-reset-requests', b'6s'), (b'x-ratelimit-reset-tokens', b'4.46s'), (b'x-request-id', b'req_01kdqfd90dfwk92r4kqc28djca'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611bd8abf52e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:35,681 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:35,682 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:35,683 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:35,683 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:35,683 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:35,683 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:37 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '14400', 'x-ratelimit-limit-tokens': '6000', 'x-ratelimit-remaining-requests': '14399', 'x-ratelimit-remaining-tokens': '5554', 'x-ratelimit-reset-requests': '6s', 'x-ratelimit-reset-tokens': '4.46s', 'x-request-id': 'req_01kdqfd90dfwk92r4kqc28djca', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611bd8abf52e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:35,686 - agent.simulation - INFO - Completed simulation in 1.03s
+2025-12-30 16:43:35,687 - src.pipeline.graph_builder - INFO - Completed simulation
+2025-12-30 16:43:35,690 - src.pipeline.graph_builder - INFO - Executing financial...
+2025-12-30 16:43:35,691 - agent.financial - INFO - Starting execution of financial
+2025-12-30 16:43:35,693 - agent.financial - INFO - Completed financial in 0.00s
+2025-12-30 16:43:35,693 - src.pipeline.graph_builder - INFO - Completed financial
+2025-12-30 16:43:35,694 - src.pipeline.graph_builder - INFO - Executing strategy...
+2025-12-30 16:43:35,695 - agent.strategy - INFO - Starting execution of strategy
+2025-12-30 16:43:35,712 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:35,712 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:35,713 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:35,713 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:35,714 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:35,714 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:35,811 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:37 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'378'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611bdf1a702e97-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'3'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'974'), (b'x-ratelimit-remaining-tokens', b'148'), (b'x-ratelimit-reset-requests', b'37m26.4s'), (b'x-ratelimit-reset-tokens', b'58.89s'), (b'x-request-id', b'req_01kdqfd9vpf7wvb3t839d7g8rz'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:35,812 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:43:35,813 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:35,813 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:35,813 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:35,813 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:35,813 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:37 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'cf-ray': '9b611bdf1a702e97-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '3', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '974', 'x-ratelimit-remaining-tokens': '148', 'x-ratelimit-reset-requests': '37m26.4s', 'x-ratelimit-reset-tokens': '58.89s', 'x-request-id': 'req_01kdqfd9vpf7wvb3t839d7g8rz', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:35,814 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:43:35,816 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:43:35,816 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:43:35,816 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2025-12-30 16:43:38,831 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:38,832 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:38,833 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:38,833 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:38,834 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:38,834 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:45,527 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:46 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'973'), (b'x-ratelimit-remaining-tokens', b'115'), (b'x-ratelimit-reset-requests', b'38m52.8s'), (b'x-ratelimit-reset-tokens', b'59.137s'), (b'x-request-id', b'req_01kdqfdcx8fq19ybj3b8gmrx9e'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611bf29d322e97-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:45,528 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:45,529 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:45,530 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:45,531 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:45,531 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:45,531 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:46 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '973', 'x-ratelimit-remaining-tokens': '115', 'x-ratelimit-reset-requests': '38m52.8s', 'x-ratelimit-reset-tokens': '59.137s', 'x-request-id': 'req_01kdqfdcx8fq19ybj3b8gmrx9e', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611bf29d322e97-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:45,533 - agent.strategy - INFO - Completed strategy in 9.84s
+2025-12-30 16:43:45,533 - src.pipeline.graph_builder - INFO - Completed strategy
+2025-12-30 16:43:45,537 - src.pipeline.graph_builder - INFO - Executing bmc...
+2025-12-30 16:43:45,538 - agent.bmc - INFO - Starting execution of bmc
+2025-12-30 16:43:45,553 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:45,554 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:45,554 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:45,555 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:45,555 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:45,555 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:45,610 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 429, b'Too Many Requests', [(b'Date', b'Tue, 30 Dec 2025 11:13:47 GMT'), (b'Content-Type', b'application/json'), (b'Content-Length', b'378'), (b'Connection', b'keep-alive'), (b'CF-RAY', b'9b611c1c9fce2e97-HYD'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'retry-after', b'6'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'973'), (b'x-ratelimit-remaining-tokens', b'15'), (b'x-ratelimit-reset-requests', b'38m52.8s'), (b'x-ratelimit-reset-tokens', b'59.887s'), (b'x-request-id', b'req_01kdqfdkfafqj8h1mxhvfvcd60'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:45,610 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-30 16:43:45,611 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:45,611 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:45,612 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:45,612 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:45,612 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "429 Too Many Requests" Headers({'date': 'Tue, 30 Dec 2025 11:13:47 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'cf-ray': '9b611c1c9fce2e97-HYD', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'retry-after': '6', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '973', 'x-ratelimit-remaining-tokens': '15', 'x-ratelimit-reset-requests': '38m52.8s', 'x-ratelimit-reset-tokens': '59.887s', 'x-request-id': 'req_01kdqfdkfafqj8h1mxhvfvcd60', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:45,612 - groq._base_client - DEBUG - Encountered httpx.HTTPStatusError
+Traceback (most recent call last):
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1024, in request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+2025-12-30 16:43:45,614 - groq._base_client - DEBUG - Retrying due to status code 429
+2025-12-30 16:43:45,614 - groq._base_client - DEBUG - 2 retries left
+2025-12-30 16:43:45,614 - groq._base_client - INFO - Retrying request to /openai/v1/chat/completions in 6.000000 seconds
+2025-12-30 16:43:51,625 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:51,625 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:43:51,626 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:43:51,626 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:43:51,640 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525D35FF0>
+2025-12-30 16:43:51,641 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001552462BBB0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:43:51,659 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525DA4190>
+2025-12-30 16:43:51,660 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:51,660 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:51,661 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:51,661 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:51,661 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:58,001 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:13:59 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'8000'), (b'x-ratelimit-remaining-requests', b'972'), (b'x-ratelimit-remaining-tokens', b'140'), (b'x-ratelimit-reset-requests', b'40m19.2s'), (b'x-ratelimit-reset-tokens', b'58.95s'), (b'x-request-id', b'req_01kdqfdseff9braanv090jn8g9'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611c42bc142e9c-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:58,002 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:58,003 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:58,004 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:58,005 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:58,005 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:58,005 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:13:59 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '8000', 'x-ratelimit-remaining-requests': '972', 'x-ratelimit-remaining-tokens': '140', 'x-ratelimit-reset-requests': '40m19.2s', 'x-ratelimit-reset-tokens': '58.95s', 'x-request-id': 'req_01kdqfdseff9braanv090jn8g9', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611c42bc142e9c-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:58,007 - agent.bmc - INFO - Completed bmc in 12.47s
+2025-12-30 16:43:58,008 - src.pipeline.graph_builder - INFO - Completed bmc
+2025-12-30 16:43:58,009 - src.pipeline.graph_builder - INFO - Executing validation...
+2025-12-30 16:43:58,009 - agent.validation - INFO - Starting execution of validation
+2025-12-30 16:43:58,018 - groq._base_client - DEBUG - Sending HTTP Request: POST https://api.groq.com/openai/v1/chat/completions
+2025-12-30 16:43:58,018 - httpcore.connection - DEBUG - close.started
+2025-12-30 16:43:58,019 - httpcore.connection - DEBUG - close.complete
+2025-12-30 16:43:58,019 - httpcore.connection - DEBUG - connect_tcp.started host='api.groq.com' port=443 local_address=None timeout=None socket_options=None
+2025-12-30 16:43:58,034 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525DA44B0>
+2025-12-30 16:43:58,034 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000015525B896D0> server_hostname='api.groq.com' timeout=None
+2025-12-30 16:43:58,048 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x0000015525D45FD0>
+2025-12-30 16:43:58,048 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:58,049 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-12-30 16:43:58,049 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-12-30 16:43:58,049 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-12-30 16:43:58,049 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-12-30 16:43:58,902 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 30 Dec 2025 11:14:00 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Content-Encoding', b'gzip'), (b'Cache-Control', b'private, max-age=0, no-store, no-cache, must-revalidate'), (b'vary', b'Origin'), (b'x-groq-region', b'bom'), (b'x-ratelimit-limit-requests', b'1000'), (b'x-ratelimit-limit-tokens', b'12000'), (b'x-ratelimit-remaining-requests', b'997'), (b'x-ratelimit-remaining-tokens', b'11458'), (b'x-ratelimit-reset-requests', b'4m19.2s'), (b'x-ratelimit-reset-tokens', b'2.71s'), (b'x-request-id', b'req_01kdqfdzp8fa0bb3shyz322pbh'), (b'via', b'1.1 google'), (b'cf-cache-status', b'DYNAMIC'), (b'Strict-Transport-Security', b'max-age=15552000'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9b611c6aaaac2e84-HYD'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-12-30 16:43:58,903 - httpx - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-30 16:43:58,903 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-12-30 16:43:58,904 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-12-30 16:43:58,904 - httpcore.http11 - DEBUG - response_closed.started
+2025-12-30 16:43:58,904 - httpcore.http11 - DEBUG - response_closed.complete
+2025-12-30 16:43:58,904 - groq._base_client - DEBUG - HTTP Response: POST https://api.groq.com/openai/v1/chat/completions "200 OK" Headers({'date': 'Tue, 30 Dec 2025 11:14:00 GMT', 'content-type': 'application/json', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'content-encoding': 'gzip', 'cache-control': 'private, max-age=0, no-store, no-cache, must-revalidate', 'vary': 'Origin', 'x-groq-region': 'bom', 'x-ratelimit-limit-requests': '1000', 'x-ratelimit-limit-tokens': '12000', 'x-ratelimit-remaining-requests': '997', 'x-ratelimit-remaining-tokens': '11458', 'x-ratelimit-reset-requests': '4m19.2s', 'x-ratelimit-reset-tokens': '2.71s', 'x-request-id': 'req_01kdqfdzp8fa0bb3shyz322pbh', 'via': '1.1 google', 'cf-cache-status': 'DYNAMIC', 'strict-transport-security': 'max-age=15552000', 'server': 'cloudflare', 'cf-ray': '9b611c6aaaac2e84-HYD', 'alt-svc': 'h3=":443"; ma=86400'})
+2025-12-30 16:43:58,906 - agent.validation - INFO - Completed validation in 0.90s
+2025-12-30 16:43:58,906 - src.pipeline.graph_builder - INFO - Completed validation
+2025-12-30 16:43:58,907 - agent.orchestrator - INFO - Critical gaps found: 11, iterating
+2025-12-30 16:43:58,908 - src.pipeline.graph_builder - INFO - Iteration 1: Quality needs improvement
+2025-12-30 16:43:58,909 - src.pipeline.executor - ERROR - Pipeline execution failed: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\executor.py", line 103, in execute
+    final_state = self.graph.invoke(initial_state)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3094, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 2707, in stream
+    raise GraphRecursionError(msg)
+langgraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
+2025-12-30 16:43:58,912 - __main__ - ERROR - Pipeline failed: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
+Traceback (most recent call last):
+  File "D:\Puli\work\workspaces\cofounderos\main.py", line 107, in main
+    final_state = executor.execute(idea_text)
+  File "D:\Puli\work\workspaces\cofounderos\src\pipeline\executor.py", line 103, in execute
+    final_state = self.graph.invoke(initial_state)
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3094, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<10 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\vinpu\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 2707, in stream
+    raise GraphRecursionError(msg)
+langgraph.errors.GraphRecursionError: Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
