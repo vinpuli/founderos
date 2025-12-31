@@ -168,32 +168,114 @@ class BaseAgent(ABC):
         Returns:
             Parsed JSON dictionary
         """
+        if not response or not isinstance(response, str):
+            return {}
+            
+        # Clean response
+        response = response.strip()
+            
         try:
             # Try direct parsing first
             return json.loads(response)
         except json.JSONDecodeError:
-            # Try to extract JSON from markdown code blocks
+            # Try to extract JSON from markdown code blocks with more variations
             import re
+            # Matches ```json { ... } ``` or ``` { ... } ``` or just the block content
             json_pattern = r'```(?:json)?\s*(\{.*?\})\s*```'
             matches = re.findall(json_pattern, response, re.DOTALL)
             
+            if not matches:
+                # Try even more flexible pattern
+                json_pattern = r'(\{.*\})'
+                matches = re.findall(json_pattern, response, re.DOTALL)
+            
             if matches:
+                # Sort by length and try longest first (usually the main JSON)
+                for match in sorted(matches, key=len, reverse=True):
+                    try:
+                        # Clean up some common LLM artifacts in JSON strings
+                        cleaned_match = match.strip()
+                        # Remove comments if any (simple line comments)
+                        cleaned_match = re.sub(r'//.*$', '', cleaned_match, flags=re.MULTILINE)
+                        return json.loads(cleaned_match)
+                    except json.JSONDecodeError:
+                        # Try the comma cleanup on this match
+                        cleaned = re.sub(r',\s*([\]}])', r'\1', match)
+                        try:
+                            return json.loads(cleaned)
+                        except json.JSONDecodeError:
+                            continue
+            
+            # Try to find the outermost braces as last resort
+            start_idx = response.find('{')
+            end_idx = response.rfind('}')
+            
+            if start_idx != -1:
+                # If end_idx is before start_idx (invalid) or not found, try to assume truncation
+                if end_idx == -1 or end_idx < start_idx:
+                    json_str = response[start_idx:]
+                    return self.safe_parse_json(json_str)
+                
+                # Standard extraction
+                json_str = response[start_idx:end_idx+1]
                 try:
-                    return json.loads(matches[0])
+                    return json.loads(json_str)
                 except json.JSONDecodeError:
+                    # Still failing, try to fix truncation if it looks suspicious
+                    return self.safe_parse_json(json_str)
+            
+            self.logger.error(f"Could not extract JSON from response. Length: {len(response)}")
+            # Log more of the response if it failed
+            self.logger.error(f"Raw response (first 4000 chars): {response[:4000]}")
+            return {}
+
+    def safe_parse_json(self, json_str: str) -> Dict:
+        """
+        Attempt to parse JSON that might be truncated or malformed
+        """
+        try:
+            return json.loads(json_str)
+        except json.JSONDecodeError:
+            pass
+            
+        # Try some common cleanup
+        cleaned = json_str.strip()
+        
+        # 1. Remove trailing commas
+        import re
+        cleaned = re.sub(r',\s*([\]}])', r'\1', cleaned)
+        
+        # 2. Try closing open brackets/braces if it looks truncated
+        # Count braces/brackets
+        open_braces = cleaned.count('{')
+        close_braces = cleaned.count('}')
+        open_brackets = cleaned.count('[')
+        close_brackets = cleaned.count(']')
+        
+        # If unbalanced, append missing chars
+        if open_braces > close_braces:
+            cleaned += '}' * (open_braces - close_braces)
+        if open_brackets > close_brackets:
+            cleaned += ']' * (open_brackets - close_brackets)
+            
+        try:
+            self.logger.warning("Attempting to repair truncated/malformed JSON...")
+            return json.loads(cleaned)
+        except json.JSONDecodeError:
+            # Last ditch: try to find the last valid comma and close it there
+            last_comma = cleaned.rfind(',')
+            if last_comma != -1:
+                truncated = cleaned[:last_comma]
+                # Re-balance
+                open_braces = truncated.count('{')
+                close_braces = truncated.count('}') 
+                if open_braces > close_braces:
+                    truncated += '}' * (open_braces - close_braces)
+                try:
+                    return json.loads(truncated)
+                except:
                     pass
             
-            # Try to find JSON object in text
-            json_pattern = r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}'
-            matches = re.findall(json_pattern, response, re.DOTALL)
-            
-            for match in matches:
-                try:
-                    return json.loads(match)
-                except json.JSONDecodeError:
-                    continue
-            
-            self.logger.error(f"Could not extract JSON from response: {response[:200].encode('ascii', 'ignore').decode('ascii')}")
             return {}
     
     def safe_get_list(self, data: Dict, key: str) -> List:

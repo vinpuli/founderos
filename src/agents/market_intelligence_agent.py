@@ -43,6 +43,9 @@ class MarketIntelligenceAgent(BaseAgent):
         if not parsed_data:
             # Extract information from unstructured text
             parsed_data = self._parse_unstructured_market_data(response)
+            
+        if parsed_data is None:
+            parsed_data = {}
         
         market_analysis = {
             "market_size": parsed_data.get("market_size", {}),

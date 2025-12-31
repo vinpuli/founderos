@@ -96,6 +96,7 @@ class FinancialAgent(BaseAgent):
         
         # Calculate active users with churn
         # active_users[t] = active_users[t-1] * (1-churn) + new_users[t]
+        churn_rate = 0.05  # 5% monthly churn
         active_users = []
         current_active = 0
         for i in range(36):

@@ -54,14 +54,6 @@ class BMCAgent(BaseAgent):
         
         return {
             "bmc_components": bmc_components,
-            "customer_segments": bmc_components["customer_segments"],
-            "value_propositions": bmc_components["value_propositions"],
-            "channels": bmc_components["channels"],
-            "customer_relationships": bmc_components["customer_relationships"],
-            "revenue_streams": bmc_components["revenue_streams"],
-            "key_resources": bmc_components["key_resources"],
-            "key_activities": bmc_components["key_activities"],
-            "key_partnerships": bmc_components["key_partnerships"],
             "final_bmc": final_bmc,
             "current_stage": "bmc_generation_complete"
         }

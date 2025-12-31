@@ -26,76 +26,226 @@ class BMCVisualizer:
         }
     
     def create_bmc_visualization(self, bmc: Dict[str, Any], output_path: str):
-        """Create an interactive HTML visualization of the BMC"""
-        fig = go.Figure()
+        """Create a clean, modern HTML/CSS visualization of the BMC"""
         
-        # Define BMC layout positions
-        positions = {
-            "key_partnerships": (0, 0, 2, 4),
-            "key_activities": (2, 0, 2, 2),
-            "key_resources": (2, 2, 2, 2),
-            "value_propositions": (4, 0, 2, 4),
-            "customer_relationships": (6, 0, 2, 2),
-            "channels": (6, 2, 2, 2),
-            "customer_segments": (8, 0, 2, 4),
-            "cost_structure": (0, 4, 4, 2),
-            "revenue_streams": (4, 4, 4, 2)
-        }
-        
-        # Add rectangles for each BMC component
-        for component, (x, y, w, h) in positions.items():
-            data = bmc.get(component, [])
-            
-            # Format text
+        def format_content(data):
+            if not data: return "<li>TBD</li>"
             if isinstance(data, list):
-                text = "<br>".join([
-                    f"• {item.get('name', item.get('type', str(item)))}"
-                    if isinstance(item, dict) else f"• {item}"
-                    for item in data[:5]
+                return "\n".join([
+                    f"<li>{item.get('name', item.get('type', str(item)))}</li>"
+                    if isinstance(item, dict) else f"<li>{str(item)}</li>"
+                    for item in data
                 ])
-            else:
-                text = str(data)[:200] if data else "TBD"
-            
-            # Add shape
-            fig.add_shape(
-                type="rect",
-                x0=x, y0=y, x1=x+w, y1=y+h,
-                line=dict(color="black", width=2),
-                fillcolor=self.colors.get(component.split("_")[0], "#FFFFFF")
-            )
-            
-            # Add title
-            fig.add_annotation(
-                x=x + w/2,
-                y=y + h - 0.2,
-                text=f"<b>{component.replace('_', ' ').title()}</b>",
-                showarrow=False,
-                font=dict(size=10, color="black")
-            )
-            
-            # Add content
-            fig.add_annotation(
-                x=x + w/2,
-                y=y + h/2,
-                text=text[:200] if text else "TBD",
-                showarrow=False,
-                font=dict(size=8),
-                align="left"
-            )
+            if isinstance(data, dict):
+                items = []
+                for k, v in data.items():
+                    key_label = k.replace('_', ' ').title()
+                    if isinstance(v, list):
+                        list_items = "".join([f"<li>{x}</li>" for x in v])
+                        items.append(f"<li><strong>{key_label}:</strong><ul>{list_items}</ul></li>")
+                    else:
+                        items.append(f"<li><strong>{key_label}:</strong> {v}</li>")
+                return "".join(items)
+            return f"<li>{str(data)}</li>"
+
+        html_content = f"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Model Canvas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {{
+            --bg-color: #f8fafc;
+            --border-color: #cfd8dc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --partnership-color: #f5f3ff;
+            --activity-color: #eff6ff;
+            --resource-color: #eff6ff;
+            --value-color: #f0fdf4;
+            --relationship-color: #fff7ed;
+            --channel-color: #fff7ed;
+            --customer-color: #fff1f2;
+            --cost-color: #f8fafc;
+            --revenue-color: #f8fafc;
+        }}
         
-        # Update layout
-        fig.update_layout(
-            title="Business Model Canvas",
-            xaxis=dict(range=[0, 10], showgrid=False, zeroline=False, showticklabels=False),
-            yaxis=dict(range=[0, 6], showgrid=False, zeroline=False, showticklabels=False),
-            height=800,
-            width=1200,
-            showlegend=False,
-            plot_bgcolor="white"
-        )
+        body {{
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }}
         
-        # Save to HTML
-        fig.write_html(output_path)
+        .container {{
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }}
+        
+        header {{
+            margin-bottom: 25px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }}
+        
+        h1 {{
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.025em;
+        }}
+        
+        .bmc-grid {{
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }}
+        
+        .block {{
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+            transition: all 0.2s;
+        }}
+        
+        .block:hover {{
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }}
+        
+        .block-title {{
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }}
+        
+        .block-content {{
+            flex: 1;
+            font-size: 13px;
+        }}
+        
+        ul {{
+            margin: 0;
+            padding-left: 18px;
+        }}
+        
+        li {{
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }}
+        
+        .tall {{ grid-row: span 2; min-height: 512px; }}
+        
+        .key-partnerships {{ background-color: var(--partnership-color); }}
+        .key-activities {{ background-color: var(--activity-color); }}
+        .key-resources {{ background-color: var(--resource-color); }}
+        .value-propositions {{ background-color: var(--value-color); }}
+        .customer-relationships {{ background-color: var(--relationship-color); }}
+        .channels {{ background-color: var(--channel-color); }}
+        .customer-segments {{ background-color: var(--customer-color); }}
+        
+        .bottom-grid {{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }}
+        
+        .cost-structure {{ background-color: var(--cost-color); }}
+        .revenue-streams {{ background-color: var(--revenue-color); }}
+        
+        @media print {{
+            body {{ padding: 0; background: white; }}
+            .container {{ box-shadow: none; max-width: 100%; }}
+        }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Business Model Canvas</h1>
+            <div style="font-size: 12px; color: var(--text-muted);">Generated by Founderos AI</div>
+        </header>
+        
+        <div class="bmc-grid">
+            <!-- Column 1 -->
+            <div class="block key-partnerships tall">
+                <div class="block-title">🔗 Key Partnerships</div>
+                <div class="block-content"><ul>{format_content(bmc.get('key_partnerships'))}</ul></div>
+            </div>
+            
+            <!-- Column 2 -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="block key-activities" style="flex: 1;">
+                    <div class="block-title">⚙️ Key Activities</div>
+                    <div class="block-content"><ul>{format_content(bmc.get('key_activities'))}</ul></div>
+                </div>
+                <div class="block key-resources" style="flex: 1;">
+                    <div class="block-title">🏗️ Key Resources</div>
+                    <div class="block-content"><ul>{format_content(bmc.get('key_resources'))}</ul></div>
+                </div>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="block value-propositions tall">
+                <div class="block-title">💎 Value Propositions</div>
+                <div class="block-content"><ul>{format_content(bmc.get('value_propositions'))}</ul></div>
+            </div>
+            
+            <!-- Column 4 -->
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="block customer-relationships" style="flex: 1;">
+                    <div class="block-title">🤝 Customer Relationships</div>
+                    <div class="block-content"><ul>{format_content(bmc.get('customer_relationships'))}</ul></div>
+                </div>
+                <div class="block channels" style="flex: 1;">
+                    <div class="block-title">🚚 Channels</div>
+                    <div class="block-content"><ul>{format_content(bmc.get('channels'))}</ul></div>
+                </div>
+            </div>
+            
+            <!-- Column 5 -->
+            <div class="block customer-segments tall">
+                <div class="block-title">👥 Customer Segments</div>
+                <div class="block-content"><ul>{format_content(bmc.get('customer_segments'))}</ul></div>
+            </div>
+        </div>
+        
+        <div class="bottom-grid">
+            <div class="block cost-structure">
+                <div class="block-title">💰 Cost Structure</div>
+                <div class="block-content"><ul>{format_content(bmc.get('cost_structure'))}</ul></div>
+            </div>
+            <div class="block revenue-streams">
+                <div class="block-title">💵 Revenue Streams</div>
+                <div class="block-content"><ul>{format_content(bmc.get('revenue_streams'))}</ul></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+        """
+        with open(output_path, 'w', encoding='utf-8') as f:
+            f.write(html_content)
     
     def create_financial_charts(self, financial_data: Dict[str, Any]) -> str:
         """Create financial projection charts"""

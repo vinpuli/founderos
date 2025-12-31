@@ -5,6 +5,8 @@
 from typing import Dict, Optional, Union, Any
 from langchain_anthropic import ChatAnthropic
 from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
+from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langchain_community.llms import Ollama
 from langchain_core.language_models.llms import BaseLLM as LLM
 from config.settings import settings
@@ -18,7 +20,8 @@ class ModelLoader:
     def __init__(self):
         # Cache models by provider:model_name
         self._models: Dict[str, Any] = {}
-        self._initialize_models()
+        # Avoid eager initialization to prevent import blocks
+        # self._initialize_models()
     
     def _initialize_models(self):
         """Initialize default models"""
@@ -31,6 +34,13 @@ class ModelLoader:
             
         if settings.GROQ_API_KEY:
             self.get_model("groq", settings.GROQ_DEFAULT_MODEL)
+            
+        if settings.ZEN_AI_API_KEY:
+            self.get_model("zen_ai", settings.ZEN_AI_DEFAULT_MODEL)
+            
+        if (hasattr(settings, "NVIDIA_API_KEY") 
+            and settings.NVIDIA_API_KEY):
+            self.get_model("nvidia", settings.NVIDIA_DEFAULT_MODEL)
             
         # Pre-load Ollama defaults
         try:
@@ -56,7 +66,7 @@ class ModelLoader:
                     model=model_name,
                     anthropic_api_key=settings.ANTHROPIC_API_KEY,
                     temperature=0.7,
-                    max_tokens=4000
+                    max_tokens=8192
                 )
             elif provider == "groq":
                 if not settings.GROQ_API_KEY:
@@ -65,7 +75,27 @@ class ModelLoader:
                     model=model_name,
                     groq_api_key=settings.GROQ_API_KEY,
                     temperature=0.7,
-                    max_tokens=4000
+                    max_tokens=8192
+                )
+            elif provider == "zen_ai":
+                if not settings.ZEN_AI_API_KEY:
+                    raise ValueError("ZEN_AI_API_KEY not set")
+                model = ChatOpenAI(
+                    model=model_name,
+                    api_key=settings.ZEN_AI_API_KEY,
+                    base_url=settings.ZEN_AI_BASE_URL,
+                    temperature=0.7,
+                    max_tokens=8192
+                )
+            elif provider == "nvidia":
+                if not hasattr(settings, "NVIDIA_API_KEY") or not settings.NVIDIA_API_KEY:
+                    raise ValueError("NVIDIA_API_KEY not set")
+                model = ChatNVIDIA(
+                    model=model_name,
+                    api_key=settings.NVIDIA_API_KEY,
+                    base_url=settings.NVIDIA_BASE_URL,
+                    temperature=0.7,
+                    max_tokens=8192
                 )
             elif provider in ["llama3", "mistral", "phi3", "ollama"]:
                 model = Ollama(

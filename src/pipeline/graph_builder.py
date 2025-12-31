@@ -15,6 +15,7 @@ from src.agents.bmc_agent import BMCAgent
 from src.agents.validation_agent import ValidationAgent
 from src.agents.orchestrator_agent import OrchestratorAgent
 from src.utils.model_loader import model_loader
+from src.utils.output_saver import output_saver
 from config.settings import settings
 from typing import Dict, Any
 import logging
@@ -157,6 +158,13 @@ class PipelineGraphBuilder:
             try:
                 result = agent.execute(state)
                 logger.info(f"Completed {agent_name}")
+                
+                # Save stage output
+                try:
+                    output_saver.save_stage_output(agent_name, result)
+                except Exception as save_error:
+                    logger.warning(f"Failed to save stage output for {agent_name}: {save_error}")
+                    
                 return result
             except Exception as e:
                 logger.error(f"Error in {agent_name}: {e}", exc_info=True)

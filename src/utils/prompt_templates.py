@@ -35,17 +35,22 @@ Create 3-5 detailed user personas including:
 - Psychographics (values, motivations, lifestyle)
 - Goals and aspirations
 - Pain points and challenges
-- Current behaviors and solutions they use
+- Current behaviors and solutions they use (What are they doing without this solution? Manual workarounds, spreadsheets, etc.)
 - Preferred communication channels
 
-For each persona, also create an empathy map showing what they:
-- Say (quotes, concerns they express)
-- Think (what they're thinking, worries)
-- Do (actions, behaviors)
-- Feel (emotions, frustrations)
+For each persona, also create:
+1. An empathy map showing what they:
+   - Say (quotes, concerns they express)
+   - Think (what they're thinking, worries)
+   - Do (actions, behaviors)
+   - Feel (emotions, frustrations)
+
+2. A "Status Quo" analysis:
+   - Existing alternatives: What tools or processes are they using right now?
+   - Frictions: What are the specific pains or inefficiencies in their current approach?
 
 Make the personas realistic and based on actual user research patterns.
-Respond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict)."""
+Respond in JSON format using exactly these keys: "personas" (list), "empathy_maps" (dict), "status_quo" (dict)."""
 
     MARKET_INTELLIGENCE = """You are a market research analyst with expertise in competitive intelligence and market analysis.
 

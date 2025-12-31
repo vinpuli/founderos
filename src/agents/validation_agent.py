@@ -14,12 +14,12 @@ class ValidationAgent(BaseAgent):
     def create_prompt(self, state: PipelineState) -> str:
         """Create prompt for validation"""
         return PromptTemplates.VALIDATION.format(
-            bmc=str(state.get("final_bmc", {}))[:1000],
+            bmc=str(state.get("final_bmc", {}))[:5000],
             supporting_data=str({
                 "market": state.get("market_analysis", {}),
                 "financial": state.get("unit_economics", {}),
                 "personas": len(state.get("personas", []))
-            })[:500]
+            })[:2000]
         )
     
     def parse_response(self, response: str, state: PipelineState) -> Dict[str, Any]:
@@ -96,7 +96,7 @@ class ValidationAgent(BaseAgent):
         ]
         
         return {
-            "is_complete": len(missing_components) == 0,
+            "is_complete": len(missing_components) == 0 and len(incomplete_components) == 0,
             "completeness_score": completeness_score,
             "consistency_score": consistency_score,
             "quality_score": quality_score,

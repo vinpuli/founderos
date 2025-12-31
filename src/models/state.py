@@ -26,6 +26,8 @@ class PipelineState(TypedDict):
     pain_points: Annotated[List[str], operator.add]
     gain_creators: Annotated[List[str], operator.add]
     jobs_to_be_done: Optional[List[Dict]]
+    status_quo: Optional[Dict[str, List[str]]]
+    existing_solutions: Annotated[List[str], operator.add]
     
     # Stage 3: Market Intelligence
     market_analysis: Optional[Dict]
